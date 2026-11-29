@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -26,44 +27,35 @@ function createMockFont(): Font {
 }
 
 describe("glyph inspector font loader", () => {
-  it("decompresses WOFF2 fonts before parsing them", async () => {
-    const font = createMockFont();
-    const compressedFontData = new ArrayBuffer(8);
-    const decompressedFontData = new Uint8Array([1, 2, 3, 4]);
-    const load = vi.fn();
-    const parse = vi.fn().mockReturnValue(font);
-    const fetchArrayBuffer = vi.fn().mockResolvedValue(compressedFontData);
-    const loadScript = vi.fn(async () => {
-      const onRuntimeInitialized = woff2Module?.onRuntimeInitialized;
-      woff2Module = {
-        ...(woff2Module ?? {}),
-        decompress,
-        onRuntimeInitialized
-      };
-      onRuntimeInitialized?.();
-    });
-    const decompress = vi.fn().mockReturnValue(decompressedFontData);
-    let woff2Module: Wawoff2Module | undefined;
+  it("passes exactly the decompressed bytes to the OpenType parser", async () => {
+    await fc.assert(fc.asyncProperty(fc.uint8Array(), async (bytes) => {
+      // Sentinels make accidentally parsing the entire backing buffer observable.
+      const backing = Uint8Array.of(0xff, ...bytes, 0xff);
+      const view = backing.subarray(1, -1);
+      for (const result of [view, Array.from(bytes), Uint8Array.from(bytes).buffer]) {
+        const font = createMockFont();
+        const compressed = new ArrayBuffer(8);
+        const decompress = vi.fn(() => result);
+        const fetchArrayBuffer = vi.fn(async () => compressed);
+        const parse = vi.fn<OpentypeRuntime["parse"]>(() => font);
+        const load = vi.fn();
+        const loader = createGlyphInspectorFontLoader({
+          getOpentype: () => ({ load, parse }),
+          fetchArrayBuffer,
+          getWoff2Module: () => ({ decompress }),
+          setWoff2Module: vi.fn(),
+          loadScript: vi.fn()
+        });
 
-    const loader = createGlyphInspectorFontLoader({
-      getOpentype: () => ({ load, parse }) as OpentypeRuntime,
-      fetchArrayBuffer,
-      loadScript,
-      getWoff2Module: () => woff2Module,
-      setWoff2Module: (module) => {
-        woff2Module = module;
+        await expect(loader("/assets/fonts/test.woff2")).resolves.toBe(font);
+        expect(load).not.toHaveBeenCalled();
+        expect(fetchArrayBuffer).toHaveBeenCalledWith("/assets/fonts/test.woff2");
+        expect(decompress).toHaveBeenCalledWith(compressed);
+        expect(parse).toHaveBeenCalledExactlyOnceWith(expect.any(ArrayBuffer));
+        const [parsed] = parse.mock.calls[0];
+        expect(new Uint8Array(parsed)).toEqual(bytes);
       }
-    });
-
-    await expect(loader("/assets/fonts/test.woff2")).resolves.toBe(font);
-    expect(load).not.toHaveBeenCalled();
-    expect(fetchArrayBuffer).toHaveBeenCalledWith("/assets/fonts/test.woff2");
-    expect(loadScript).toHaveBeenCalledWith("/js/wawoff2-decompress.js");
-    expect(decompress).toHaveBeenCalledWith(compressedFontData);
-
-    const parsedFontData = parse.mock.calls[0]?.[0];
-    expect(parsedFontData).toBeInstanceOf(ArrayBuffer);
-    expect(Array.from(new Uint8Array(parsedFontData))).toEqual(Array.from(decompressedFontData));
+    }));
   });
 
   it("shares WOFF2 initialization across concurrent loads", async () => {
@@ -72,13 +64,9 @@ describe("glyph inspector font loader", () => {
     const fetchArrayBuffer = vi.fn().mockResolvedValue(new ArrayBuffer(8));
     const decompress = vi.fn().mockImplementation((fontData: ArrayBuffer) => new Uint8Array(fontData));
     const loadScript = vi.fn(async () => {
-      const onRuntimeInitialized = woff2Module?.onRuntimeInitialized;
-      woff2Module = {
-        ...(woff2Module ?? {}),
-        decompress,
-        onRuntimeInitialized
-      };
-      onRuntimeInitialized?.();
+      await Promise.resolve(); // Let both requests start before the runtime is ready.
+      woff2Module = { ...woff2Module, decompress };
+      woff2Module.onRuntimeInitialized?.();
     });
     let woff2Module: Wawoff2Module | undefined;
 
@@ -101,7 +89,7 @@ describe("glyph inspector font loader", () => {
       loader("/assets/fonts/test-b.woff2")
     ]);
 
-    expect(loadScript).toHaveBeenCalledTimes(1);
+    expect(loadScript).toHaveBeenCalledExactlyOnceWith("/js/wawoff2-decompress.js");
     expect(fetchArrayBuffer).toHaveBeenCalledTimes(2);
     expect(parse).toHaveBeenCalledTimes(2);
     expect(decompress).toHaveBeenCalledTimes(2);

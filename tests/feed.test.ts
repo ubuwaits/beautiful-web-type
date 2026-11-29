@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { buildAtomFeedXml } from "@/lib/feed";
 import type { Typeface } from "@/lib/content/types";
@@ -32,12 +33,31 @@ describe("Atom feed serialization", () => {
   });
 
   it("preserves publication times and uses the latest actual update across timezones", () => {
-    const xml = buildAtomFeedXml([
-      { ...font, updatedAt: "2026-11-04T12:00:00+02:00" },
-      { ...font, slug: "other-font", dateAdded: "2026-11-04T10:30:15Z" }
-    ]);
-    expect(xml).toContain("<published>2026-11-04T08:47:24.000Z</published>");
-    expect(xml.match(/<updated>(.*?)<\/updated>/)![1]).toBe("2026-11-04T10:30:15.000Z");
-    expect(xml).toContain("<updated>2026-11-04T10:00:00.000Z</updated>");
+    const timestamp = fc.record({
+      milliseconds: fc.nat({ max: 86_399_999 }),
+      offsetHours: fc.integer({ min: -12, max: 14 })
+    }).map(({ milliseconds, offsetHours }) => {
+      // Keep instants close enough for their local clock times to sort differently.
+      const instant = Date.UTC(2026, 10, 4) + milliseconds;
+      const local = new Date(instant + offsetHours * 3_600_000).toISOString().slice(0, -1);
+      const sign = offsetHours < 0 ? "-" : "+";
+      const offset = String(Math.abs(offsetHours)).padStart(2, "0");
+      return { input: `${local}${sign}${offset}:00`, utc: new Date(instant).toISOString() };
+    });
+    const entry = fc.record({
+      published: timestamp,
+      updated: fc.option(timestamp, { nil: undefined })
+    }).filter(({ published, updated }) => !updated || published.utc <= updated.utc);
+
+    fc.assert(fc.property(fc.array(entry, { minLength: 1, maxLength: 12 }), (entries) => {
+      const xml = buildAtomFeedXml(entries.map(({ published, updated }, i) => ({
+        ...font, slug: `font-${i}`, dateAdded: published.input, updatedAt: updated?.input
+      })));
+      const published = entries.map((entry) => entry.published.utc);
+      const updated = entries.map((entry) => (entry.updated ?? entry.published).utc);
+      const latest = [...updated].sort().at(-1);
+      expect(Array.from(xml.matchAll(/<published>(.*?)<\/published>/g), (match) => match[1])).toEqual(published);
+      expect(Array.from(xml.matchAll(/<updated>(.*?)<\/updated>/g), (match) => match[1])).toEqual([latest, ...updated]);
+    }));
   });
 });

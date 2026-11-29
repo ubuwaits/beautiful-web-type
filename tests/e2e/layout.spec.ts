@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 
+import fc from "fast-check";
 import { expect, test, type Page } from "@playwright/test";
 
 const typefaceSlugs = readdirSync("content/typefaces", { withFileTypes: true })
@@ -39,7 +40,7 @@ test("fits edited specimens continuously as their container resizes", async ({ p
     node.dispatchEvent(new Event("input", { bubbles: true }));
   });
   await expect.poll(() => line.evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeLessThan(before);
-  for (const width of [390, 900, 1440]) {
+  await fc.assert(fc.asyncProperty(fc.integer({ min: 320, max: 1440 }), async (width) => {
     await page.setViewportSize({ width, height: 1000 });
     await expectWithinViewport(page);
     const sizes = await line.evaluate((node) => ({
@@ -51,7 +52,7 @@ test("fits edited specimens continuously as their container resizes", async ({ p
     expect(sizes.text).toBeLessThanOrEqual(sizes.container);
     expect(sizes.text).toBeGreaterThan(sizes.container * 0.9);
     expect(sizes.height).toBeLessThan(sizes.fontSize * 1.3);
-  }
+  }), { examples: [[320], [390], [900], [1440]], numRuns: 15 });
 });
 
 test("keeps other page layouts within the viewport", async ({ page }) => {
@@ -116,12 +117,18 @@ test("keeps consistent gutters between index cards", async ({ page }) => {
   }
 });
 
-test("loads the complete inline glyph grid for every typeface", async ({ page }) => {
+test("places every typeface’s complete glyph grid after its specimens", async ({ page }) => {
   test.setTimeout(180_000);
   for (const slug of typefaceSlugs) {
     await test.step(slug, async () => {
       await page.goto(`/${slug}/#glyphs`);
-      const grid = page.locator("#glyph-grid");
+      const glyphs = page.locator("#features ~ #glyphs:last-child");
+      await expect(glyphs).toHaveCount(1);
+      const gapAfterFeatures = await glyphs.evaluate((element) =>
+        element.getBoundingClientRect().top - document.getElementById("features")!.getBoundingClientRect().bottom
+      );
+      expect(gapAfterFeatures).toBeGreaterThanOrEqual(0);
+      const grid = glyphs.locator("#glyph-grid");
       await expect(grid.locator("button").first()).toBeAttached();
       const count = Number(await grid.getAttribute("data-glyph-count"));
       expect(count).toBeGreaterThan(0);

@@ -30,6 +30,7 @@
     "@types/node": "^22.13.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "fast-check": "^4.11.0",
     "playwright": "^1.51.1",
     "postcss": "^8.5.18",
     "serve": "^14.2.4",

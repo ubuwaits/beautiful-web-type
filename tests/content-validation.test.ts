@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
 
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { loadTypefaces } from "@/lib/content";
@@ -56,13 +57,33 @@ describe("content validation", () => {
     }
   });
 
-  it.each([
-    { data: { ...font, slug: "serif" }, error: "collides with a reserved route" },
-    { data: { ...font, familyFaces: ["Missing Font"] }, error: 'Missing family face "Missing Font"' }
-  ])("rejects invalid route or family references: $error", ({ data, error }) => {
+  it("rejects a slug that collides with a reserved route", () => {
     const root = createContentRoot();
     try {
-      expect(() => loadTypefaces([data], path.join(root, "public"))).toThrow(error);
+      expect(() => loadTypefaces([{ ...font, slug: "serif" }], path.join(root, "public")))
+        .toThrow("collides with a reserved route");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("resolves family faces anywhere in the catalog and rejects a missing member", () => {
+    const root = createContentRoot();
+    const publicDir = path.join(root, "public");
+    const family = fc.uniqueArray(fc.nat(), { minLength: 2, maxLength: 8 });
+    try {
+      fc.assert(fc.property(family, (ids) => {
+        const names = ids.map((id) => `Face ${id}`);
+        const catalog = ids.map((id, index) => ({
+          ...font,
+          slug: `face-${id}`,
+          name: names[index],
+          familyFaces: names.filter((name) => name !== names[index])
+        }));
+        expect(loadTypefaces(catalog, publicDir).map((face) => face.familyFaces))
+          .toEqual(catalog.map((face) => face.familyFaces));
+        expect(() => loadTypefaces(catalog.slice(1), publicDir)).toThrow(`Missing family face "${names[0]}"`);
+      }));
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

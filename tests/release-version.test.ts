@@ -1,12 +1,42 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { compareReleaseVersions } from "../scripts/release-version";
 
 describe("upstream release comparison", () => {
+  const component = fc.nat({ max: 9999 });
+  const components = fc.array(component, { maxLength: 4 });
+
+  it("orders unpadded versions by the first differing component", () => {
+    fc.assert(fc.property(
+      components,
+      component,
+      fc.integer({ min: 1, max: 100 }),
+      components,
+      components,
+      (prefix, value, increase, leftTail, rightTail) => {
+        const earlier = [...prefix, value, ...leftTail].join(".");
+        const later = [...prefix, value + increase, ...rightTail].join(".");
+        expect(compareReleaseVersions(earlier, later)).toBe("newer");
+        expect(compareReleaseVersions(later, earlier)).toBe("older");
+      }
+    ), { examples: [[[2], 9, 1, [], []]] });
+  });
+
+  it("recognizes a release despite tag decorations and trailing zero components", () => {
+    fc.assert(fc.property(
+      fc.array(component, { minLength: 1, maxLength: 5 }),
+      fc.constantFrom("", "v", "v.", "release_", "release_v"),
+      fc.nat({ max: 3 }),
+      fc.constantFrom("", "R", "-vf", "-Italic"),
+      (parts, prefix, zeros, suffix) => {
+        const version = parts.join(".");
+        const tag = prefix + version + ".0".repeat(zeros) + suffix;
+        expect(compareReleaseVersions(version, tag)).toBe("current");
+      }
+    ));
+  });
+
   it.each([
-    ["2.0", "1.9", "older"],
-    ["1.9", "2.0", "newer"],
-    ["2.9", "v2.10", "newer"],
-    ["v2.0.0", "2", "current"],
     ["3.052R", "3.052R/1.072-Italic", "current"],
     ["v4.005R", "4.005-vf", "current"],
     ["v1.012", "v1.010", "older"],

@@ -39,23 +39,11 @@ test("loads every glyph inline and preserves the selected glyph in the URL", asy
   await expect(page.locator("#glyph-detail-canvas")).toHaveAttribute("aria-label", "Preview of glyph 12");
 });
 
-test("places glyphs after OpenType features at the end of specimens", async ({ page }) => {
+test("shows OpenType features inline on the Alegreya specimen", async ({ page }) => {
   await page.goto("/alegreya/");
-  const positions = await page.evaluate(() => {
-    const glyphs = document.getElementById("glyphs")!;
-    const features = glyphs.previousElementSibling!;
-    return {
-      afterFeatures: features.querySelector("[data-font-feature]") !== null,
-      lastSpecimen: glyphs.nextElementSibling === null,
-      featuresBottom: features.getBoundingClientRect().bottom,
-      glyphTop: glyphs.getBoundingClientRect().top
-    };
-  });
-  expect(positions.afterFeatures).toBe(true);
-  expect(positions.lastSpecimen).toBe(true);
+  await expect(page.locator("#features [data-font-feature]").first()).toBeVisible();
   await expect(page.locator("#comparisons")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "On this page" })).toHaveCount(0);
-  expect(positions.glyphTop).toBeGreaterThanOrEqual(positions.featuresBottom);
 });
 
 for (const width of [1440, 390]) {

@@ -40,12 +40,11 @@ function Sample({ text, options = {}, faded = false }: { text: string; options?:
 }
 
 function FeatureExamples({ feature }: { feature: FontFeature }) {
-  const pairClass = "grid max-w-full grid-cols-[max-content_max-content] items-start gap-x-1 wrap-break-word";
   if (feature.type === "comparison") {
     return feature.examples.map((example, index) => {
       const item = typeof example === "string" ? { text: example } : example;
       return (
-        <div className={pairClass} key={index}>
+        <div className="flex max-w-full flex-wrap items-start justify-center gap-x-1 wrap-anywhere [&>p]:w-full" key={index}>
           <Sample text={item.text} faded options={{ features: DISABLED_FEATURES, ...feature.before, ...item.before }} />
           <Sample text={item.text} options={{ ...feature.after, ...item.after }} />
           {item.label ? <FeatureLabel text={item.label} /> : null}
@@ -55,7 +54,7 @@ function FeatureExamples({ feature }: { feature: FontFeature }) {
   }
   if (feature.type === "axis") {
     return feature.values.map((value) => (
-      <div className={pairClass} key={value}>
+      <div className="grid max-w-full grid-cols-[max-content_max-content] items-start gap-x-1 wrap-break-word" key={value}>
         <Sample text={feature.text} options={{ axes: { ...feature.axes, [feature.axis]: value } }} />
         <FeatureLabel text={`'${feature.axis}' ${value}`} />
       </div>
