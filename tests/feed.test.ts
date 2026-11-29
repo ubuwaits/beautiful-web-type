@@ -1,35 +1,50 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { buildAtomFeedXml } from "@/lib/feed";
-import type { Typeface } from "@/lib/content/types";
 
-const font: Typeface = {
-  slug: "test-font",
-  name: "Test Font",
-  dateAdded: "2026-11-04T09:47:24+01:00",
-  category: "Serif",
-  categorySlug: "serif",
-  styles: 1,
-  glyphCount: 100,
-  weights: [{ name: "Regular", weight: 400 }],
-  latestRelease: { version: "1.0", date: "1 Nov 2026" },
-  projectUrl: "https://example.com/font",
-  creator: { name: "Test & Foundry", url: "https://example.com" },
-  summary: "A test font.",
-  description: 'First <em>paragraph</em>.\n\nSecond <a href="/serif/">paragraph</a>.',
-  features: [],
-  fontFile: "/assets/fonts/test-font.woff2"
-};
+import { GET } from "@/app/feed.xml/route";
+import { typefaceData } from "@/content/typefaces";
+import { loadTypefaces } from "@/lib/content";
+import { buildAtomFeedXml } from "@/lib/feed";
+
+const [font] = loadTypefaces();
 
 describe("Atom feed serialization", () => {
-  it("places the image before separately wrapped paragraphs and preserves HTML safely", () => {
-    const xml = buildAtomFeedXml([font]);
-    const content = xml.match(/<content type="html">([\s\S]*?)<\/content>/)![1];
-    expect(content.indexOf("&lt;img ")).toBeLessThan(content.indexOf("First"));
-    expect(content).toContain("&lt;p&gt;First &lt;em&gt;paragraph&lt;/em&gt;.&lt;/p&gt;\n&lt;p&gt;Second");
-    expect(content).toContain('href=&quot;https://www.beautifulwebtype.com/serif/&quot;');
-    expect(content).toContain("Test Font by Test &amp;amp; Foundry");
-    expect(xml).toContain('<summary type="html">&lt;p&gt;First');
+  it("serves one Atom entry per catalog page, newest publication first", async () => {
+    const response = GET();
+    expect(response.headers.get("content-type")).toContain("application/atom+xml");
+    const entries = Array.from((await response.text()).matchAll(/<entry>([\s\S]*?)<\/entry>/g), ([, entry]) => entry);
+    const actual = entries.map((entry) => ({
+      id: entry.match(/<id>(.*?)<\/id>/)![1],
+      published: entry.match(/<published>(.*?)<\/published>/)![1]
+    }));
+    const expected = typefaceData.map(({ slug, dateAdded }) => ({
+      id: `https://www.beautifulwebtype.com/${slug}/`,
+      published: new Date(dateAdded).toISOString()
+    }));
+    expect(actual).toHaveLength(expected.length);
+    expect(actual).toEqual(expect.arrayContaining(expected));
+    expect(actual.map(({ published }) => published)).toEqual(expected.map(({ published }) => published).sort().reverse());
+  });
+
+  it("preserves paragraph boundaries, markup and root-relative links in HTML content", () => {
+    const slug = fc.stringMatching(/^[a-z][a-z0-9-]{0,15}$/);
+    fc.assert(fc.property(
+      fc.array(slug, { minLength: 2, maxLength: 6 }),
+      fc.constantFrom("\n\n", "\r\n\r\n", "\n \n"),
+      (links, separator) => {
+        const description = links.map((link) => `<em>Visit</em> <a href="/${link}/">here</a>.`).join(separator);
+        const xml = buildAtomFeedXml([{ ...font, name: "A & B", creator: { ...font.creator, name: "C & D" }, description }]);
+        const paragraphs = links.map((link) =>
+          `&lt;p&gt;&lt;em&gt;Visit&lt;/em&gt; &lt;a href=&quot;https://www.beautifulwebtype.com/${link}/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;`
+        ).join("\n");
+        expect(xml).toContain(`<summary type="html">${paragraphs}</summary>`);
+        const content = xml.match(/<content type="html">([\s\S]*?)<\/content>/)![1];
+        const [image, ...body] = content.split("\n");
+        expect(image).toContain("&lt;img ");
+        expect(image).toContain("A &amp;amp; B by C &amp;amp; D");
+        expect(body.join("\n")).toBe(paragraphs);
+      }
+    ));
   });
 
   it("preserves publication times and uses the latest actual update across timezones", () => {

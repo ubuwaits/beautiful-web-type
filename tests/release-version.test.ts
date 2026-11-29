@@ -36,12 +36,21 @@ describe("upstream release comparison", () => {
     ));
   });
 
+  it("matches either version of a compound tag and leaves disjoint versions unordered", () => {
+    const versions = fc.uniqueArray(component, { minLength: 3, maxLength: 3 });
+    fc.assert(fc.property(versions, ([roman, italic, other]) => {
+      const tag = `v2.${roman}R/2.${italic}-Italic`;
+      expect(compareReleaseVersions(`2.${roman}`, tag)).toBe("current");
+      expect(compareReleaseVersions(`2.${italic}`, tag)).toBe("current");
+      expect(compareReleaseVersions(`2.${other}`, tag)).toBe("indeterminate");
+    }));
+  });
+
   it.each([
     ["3.052R", "3.052R/1.072-Italic", "current"],
     ["v4.005R", "4.005-vf", "current"],
     ["v1.012", "v1.010", "older"],
     ["release_1.3", "release_1.2", "older"],
-    ["2.0", "3.0R/1.0-Italic", "indeterminate"],
     ["1.010", "1.1", "indeterminate"],
     ["1.0", "1.1-beta", "indeterminate"],
     ["", "1.0", "indeterminate"],

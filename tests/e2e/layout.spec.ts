@@ -1,11 +1,7 @@
-import { readdirSync } from "node:fs";
-
 import fc from "fast-check";
 import { expect, test, type Page } from "@playwright/test";
 
-const typefaceSlugs = readdirSync("content/typefaces", { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name);
+import { typefaceData } from "@/content/typefaces";
 
 async function expectWithinViewport(page: Page) {
   await page.evaluate(() => document.fonts.ready);
@@ -16,14 +12,22 @@ async function expectWithinViewport(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 }
 
-for (const width of [1440, 900, 390]) {
-  test(`keeps all typeface specimens within the viewport at ${width}px`, async ({ page }) => {
-    test.setTimeout(180_000);
-    await page.setViewportSize({ width, height: 1000 });
-    for (const slug of typefaceSlugs) {
+for (const category of new Set(typefaceData.map((font) => font.category))) {
+  test(`${category} specimens fit the viewport and end with the glyph explorer`, async ({ page }) => {
+    test.setTimeout(120_000);
+    for (const { slug } of typefaceData.filter((font) => font.category === category)) {
       await test.step(slug, async () => {
+        await page.setViewportSize({ width: 390, height: 1000 });
         await page.goto(`/${slug}/`);
         await expectWithinViewport(page);
+        const explorer = page.locator("#features ~ #glyphs:last-child");
+        expect(await explorer.evaluate((element) =>
+          element.getBoundingClientRect().top - document.getElementById("features")!.getBoundingClientRect().bottom
+        )).toBeGreaterThanOrEqual(0);
+        for (const width of [900, 1440]) {
+          await page.setViewportSize({ width, height: 1000 });
+          await expectWithinViewport(page);
+        }
       });
     }
   });
@@ -55,16 +59,6 @@ test("fits edited specimens continuously as their container resizes", async ({ p
   }), { examples: [[320], [390], [900], [1440]], numRuns: 15 });
 });
 
-test("keeps other page layouts within the viewport", async ({ page }) => {
-  for (const width of [1440, 900, 390]) {
-    await page.setViewportSize({ width, height: 1000 });
-    for (const route of ["/", "/serif/", "/sans-serif/", "/display/", "/monospaced/", "/inter/#glyphs"]) {
-      await page.goto(route);
-      await expectWithinViewport(page);
-    }
-  }
-});
-
 test("provides readable full-width specimens before JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
@@ -85,11 +79,11 @@ test("provides readable full-width specimens before JavaScript", async ({ browse
 
 
 test("keeps consistent gutters between index cards", async ({ page }) => {
-  for (const width of [1440, 900, 390]) {
-    await page.setViewportSize({ width, height: 1000 });
-    for (const route of ["/", "/display/", "/serif/", "/sans-serif/", "/monospaced/"]) {
+  for (const route of ["/", "/display/", "/serif/", "/sans-serif/", "/monospaced/"]) {
+    await page.goto(route);
+    for (const width of [1440, 900, 390]) {
       await test.step(`${route} at ${width}px`, async () => {
-        await page.goto(route);
+        await page.setViewportSize({ width, height: 1000 });
         await expectWithinViewport(page);
         const spacing = await page.getByTestId("font-grid").evaluate((container) => {
           const style = getComputedStyle(container);
@@ -114,27 +108,6 @@ test("keeps consistent gutters between index cards", async ({ page }) => {
         for (const offset of spacing.centerOffsets) expect(offset).toBeCloseTo(0, 1);
       });
     }
-  }
-});
-
-test("places every typeface’s complete glyph grid after its specimens", async ({ page }) => {
-  test.setTimeout(180_000);
-  for (const slug of typefaceSlugs) {
-    await test.step(slug, async () => {
-      await page.goto(`/${slug}/#glyphs`);
-      const glyphs = page.locator("#features ~ #glyphs:last-child");
-      await expect(glyphs).toHaveCount(1);
-      const gapAfterFeatures = await glyphs.evaluate((element) =>
-        element.getBoundingClientRect().top - document.getElementById("features")!.getBoundingClientRect().bottom
-      );
-      expect(gapAfterFeatures).toBeGreaterThanOrEqual(0);
-      const grid = glyphs.locator("#glyph-grid");
-      await expect(grid.locator("button").first()).toBeAttached();
-      const count = Number(await grid.getAttribute("data-glyph-count"));
-      expect(count).toBeGreaterThan(0);
-      await expect(grid.locator("button")).toHaveCount(count);
-      await expect(page.locator("#glyphs [role=alert]")).toHaveCount(0);
-    });
   }
 });
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import inter from "@/content/typefaces/inter/data";
 
 for (const width of [1440, 390]) {
   test(`keeps font pages at the top until the inline command is used at ${width}px`, async ({ page }) => {
@@ -24,12 +25,11 @@ for (const width of [1440, 390]) {
 }
 
 test("loads every glyph inline and preserves the selected glyph in the URL", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 900 });
   await page.goto("/inter/?i=10#glyphs");
   const grid = page.locator("#glyph-grid");
-  await expect(grid.locator("button").first()).toBeAttached();
-  const count = Number(await grid.getAttribute("data-glyph-count"));
-  expect(count).toBeGreaterThan(128);
-  await expect(grid.locator("button")).toHaveCount(count);
+  await expect(grid.locator("button")).toHaveCount(inter.glyphCount);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await expect(grid.locator('[data-glyph-index="10"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#glyph-pagination")).toHaveCount(0);
 
@@ -52,6 +52,7 @@ for (const width of [1440, 390]) {
     await page.goto("/inter/#glyphs");
     const cells = page.locator("#glyph-grid button");
     await expect(cells.first()).toBeAttached();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     const start = await page.locator("#glyph-grid").evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
     await page.evaluate((top) => window.scrollTo(0, top + 300), start);
     const before = await page.locator("#glyph-detail").boundingBox();

@@ -87,7 +87,10 @@ describe("font asset references", () => {
       .update(readFileSync("scripts/prepare-font-previews.py"))
       .update(readFileSync("scripts/font_faces.py"))
       .digest("hex");
-    expect(Object.keys(manifest).sort()).toEqual(typefaceData.map((font) => font.slug).sort());
+    const slugs = typefaceData.map((font) => font.slug).sort();
+    const bundles = readdirSync("content/typefaces", { withFileTypes: true }).filter((entry) => entry.isDirectory());
+    expect(slugs).toEqual(bundles.map((entry) => entry.name).sort());
+    expect(Object.keys(manifest).sort()).toEqual(slugs);
     for (const { slug, name } of typefaceData) {
       const preview = manifest[slug];
       expect(preview.text, slug).toBe(name);

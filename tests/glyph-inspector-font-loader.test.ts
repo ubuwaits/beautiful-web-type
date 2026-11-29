@@ -1,6 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import path from "node:path";
+
 import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 
+import { loadTypefaces } from "@/lib/content";
 import {
   createGlyphInspectorFontLoader,
   type Font,
@@ -58,41 +63,30 @@ describe("glyph inspector font loader", () => {
     }));
   });
 
-  it("shares WOFF2 initialization across concurrent loads", async () => {
-    const font = createMockFont();
-    const parse = vi.fn().mockReturnValue(font);
-    const fetchArrayBuffer = vi.fn().mockResolvedValue(new ArrayBuffer(8));
-    const decompress = vi.fn().mockImplementation((fontData: ArrayBuffer) => new Uint8Array(fontData));
-    const loadScript = vi.fn(async () => {
-      await Promise.resolve(); // Let both requests start before the runtime is ready.
-      woff2Module = { ...woff2Module, decompress };
-      woff2Module.onRuntimeInitialized?.();
+  it("loads every catalog font with the shipped decoder and parser, sharing decoder initialization", async () => {
+    const require = createRequire(import.meta.url);
+    const opentype: OpentypeRuntime = require("../public/js/opentype.min.js");
+    let module: Wawoff2Module | undefined;
+    const loadScript = vi.fn(async (src: string) => {
+      const onReady = module?.onRuntimeInitialized;
+      // The vendored decoder exposes the browser's Module global as a CommonJS export in Node.
+      const decoder: Wawoff2Module = require(path.join(process.cwd(), "public", src));
+      module = decoder;
+      if (!decoder.decompress) decoder.onRuntimeInitialized = onReady;
     });
-    let woff2Module: Wawoff2Module | undefined;
-
-    const loader = createGlyphInspectorFontLoader({
-      getOpentype: () =>
-        ({
-          load: vi.fn(),
-          parse
-        }) as OpentypeRuntime,
-      fetchArrayBuffer,
+    const load = createGlyphInspectorFontLoader({
+      getOpentype: () => opentype,
+      fetchArrayBuffer: async (url) => Uint8Array.from(await readFile(path.join("public", url))).buffer,
       loadScript,
-      getWoff2Module: () => woff2Module,
-      setWoff2Module: (module) => {
-        woff2Module = module;
-      }
+      getWoff2Module: () => module,
+      setWoff2Module: (value) => { module = value; }
     });
 
-    await Promise.all([
-      loader("/assets/fonts/test-a.woff2"),
-      loader("/assets/fonts/test-b.woff2")
-    ]);
-
-    expect(loadScript).toHaveBeenCalledExactlyOnceWith("/js/wawoff2-decompress.js");
-    expect(fetchArrayBuffer).toHaveBeenCalledTimes(2);
-    expect(parse).toHaveBeenCalledTimes(2);
-    expect(decompress).toHaveBeenCalledTimes(2);
+    await Promise.all(loadTypefaces().map(async ({ slug, fontFile, glyphCount }) => {
+      const parsed = await load(fontFile);
+      expect(parsed.numGlyphs, slug).toBe(glyphCount);
+    }));
+    expect(loadScript).toHaveBeenCalledTimes(1);
   });
 
   it("allows retrying initialization after a script load fails", async () => {
