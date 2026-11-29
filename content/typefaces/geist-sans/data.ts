@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,17 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 975,
   italic: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v1.9.0", date: "30 Oct 2026" },
   projectUrl: "https://github.com/vercel/geist-font",
   gFontsUrl: "https://fonts.google.com/specimen/Geist",
@@ -31,11 +23,7 @@ Anatomically, the face combines a low-contrast skeleton with a generous x-height
 Geist Sans is well suited to developer tooling, application interfaces, dashboards, and responsive digital products. Its regular rhythm and restrained character provide a consistent background for information, while the heavier weights and alternate forms can give headings a more distinct voice. Paired with <em>Geist Mono</em>, it provides a related proportional and fixed-pitch system for application controls, documentation, and code.`,
   fontFile: "/assets/fonts/geist-sans/Geist.woff2",
   features: [
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } },
-      examples: ["ff", "fi", "fl", "tt", "->", "<->"]
-    },
+    standardLigatures(["ff", "fi", "fl", "tt", "->", "<->"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["AI", "UI"]
@@ -52,10 +40,7 @@ Geist Sans is well suited to developer tooling, application interfaces, dashboar
         { text: "123", reference: "H", label: "Subscripts: 'subs'", options: { features: { subs: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison", title: "Stylistic Sets", code: "font-feature-settings: 'ss--';",
       before: { features: "normal" },

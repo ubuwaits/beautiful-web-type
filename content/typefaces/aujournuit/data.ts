@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,7 +9,7 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: "Variable",
   glyphCount: 418,
-  weights: [{ weight: 400, name: "Regular" }],
+  weights: weights(400),
   latestRelease: { version: "v1.006", date: "11 Mar 2026" },
   projectUrl: "https://github.com/collletttivo/aujournuit",
   creator: { name: "Teo Gaudet", url: "https://www.collletttivo.it/typefaces/aujournuit" },
@@ -21,10 +23,7 @@ Aujournuit’s calligraphic structure comes into focus in large-scale titling: e
   glyphSource: "/assets/fonts/aujournuit/Aujournuit.woff2",
   features: [
     { type: "axis", title: "Width", axis: "wdth", text: "Ink", values: [50, 75, 100, 175, 200] },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["ffk"]
@@ -41,10 +40,7 @@ Aujournuit’s calligraphic structure comes into focus in large-scale titling: e
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison", title: "Stylistic Set 01", code: "font-feature-settings: 'ss01';",
       before: { features: { ss01: 0 } }, after: { features: { ss01: 1 } }, examples: ["A", "a", "j"]

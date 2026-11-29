@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,24 +9,7 @@ const typeface: TypefaceData = {
   category: "Monospaced",
   styles: "Variable",
   glyphCount: 2030,
-  weights: [
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(300, 400, 500, 700),
   latestRelease: {
     version: "v6.2",
     date: "6 Dec 2021"
@@ -69,14 +54,7 @@ Fira Code suits code editors, command-line interfaces, technical documentation, 
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

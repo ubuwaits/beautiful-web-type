@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,12 +9,7 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: 1,
   glyphCount: 655,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    }
-  ],
+  weights: weights(400),
   latestRelease: {
     version: "v1.2",
     date: "23 Mar 2021"
@@ -30,14 +27,7 @@ Anatomically, the design takes its initial cue from the tightly compressed propo
 Le Murmure’s unusual proportions suit exhibition identities, editorial mastheads, book jackets, and posters, where words can be staged as graphic events. Its alternates offer ways to vary the silhouette of a short title. Supported by expanded Latin, Cyrillic, and Greek character sets, the family provides expressive forms for contemporary titling.`,
   fontFile: "/assets/fonts/le-murmure/Le_Murmure-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "ffl", "fi", "fl"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -56,14 +46,7 @@ Le Murmure’s unusual proportions suit exhibition identities, editorial masthea
         { text: "0", label: "Slashed Zero: 'zero'", options: { features: { zero: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison",
       title: "Stylistic Sets",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,10 +10,7 @@ const typeface: TypefaceData = {
   styles: 3,
   glyphCount: 537,
   italic: true,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 700, name: "Bold", italic: false }
-  ],
+  weights: weights(400, { weight: 700, name: "Bold", italic: false }),
   latestRelease: { version: "v1.002", date: "25 Jul 2016" },
   projectUrl: "https://github.com/impallari/Libre-Caslon-Text",
   gFontsUrl: "https://fonts.google.com/specimen/Libre+Caslon+Text",
@@ -25,10 +24,7 @@ Libre Caslon Text suits continuous narrative prose, academic papers, literary ma
   familyFaces: ["Libre Caslon Condensed", "Libre Caslon Display"],
   fontFile: "/assets/fonts/libre-caslon-text/LibreCaslonText-Regular.woff2",
   features: [
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["ct", "st"]
@@ -47,10 +43,7 @@ Libre Caslon Text suits continuous narrative prose, academic papers, literary ma
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison", title: "Stylistic Set 01", code: "font-feature-settings: 'ss01';",
       before: { italic: true, features: { ss01: 0 } }, after: { italic: true, features: { ss01: 1 } },

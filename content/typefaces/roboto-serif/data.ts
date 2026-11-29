@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,17 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 1264,
   italic: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v1.008", date: "28 Feb 2023" },
   projectUrl: "https://github.com/googlefonts/roboto-serif",
   gFontsUrl: "https://fonts.google.com/specimen/Roboto+Serif",
@@ -47,10 +39,7 @@ The smallest optical size has a tall lowercase and strokes that thin where they 
         { text: "a", label: "Alternate a · ss06", after: { features: { ss06: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl", "ffi"]
-    },
+    standardLigatures(["fi", "fl", "ffi"]),
     {
       type: "figures", title: "Figures",
       examples: [

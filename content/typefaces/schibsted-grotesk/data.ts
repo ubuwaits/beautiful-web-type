@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,14 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 583,
   italic: true,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v1.100", date: "3 Mar 2023" },
   projectUrl: "https://github.com/schibsted/schibsted-grotesk",
   gFontsUrl: "https://fonts.google.com/specimen/Schibsted+Grotesk",
@@ -28,14 +23,7 @@ Anatomically, the design is structured around a bifurcated optical philosophy th
 Schibsted Grotesk suits digital journalism, responsive navigation, interface copy, data tables, and editorial mastheads. Its changing character across the weight range lets a publication move from quiet supporting information to emphatic headlines while retaining a common family. The companion italic adds another register for quotations, emphasis, and editorial hierarchy.`,
   fontFile: "/assets/fonts/schibsted-grotesk/SchibstedGrotesk.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -57,14 +45,7 @@ Schibsted Grotesk suits digital journalism, responsive navigation, interface cop
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["No."]
-    },
+    ordinals(["No."]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

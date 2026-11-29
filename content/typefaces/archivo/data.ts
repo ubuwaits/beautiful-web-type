@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,24 +10,7 @@ const typeface: TypefaceData = {
   styles: 8,
   glyphCount: 834,
   italic: true,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi-Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(400, 500, { weight: 600, name: "Semi-Bold" }, 700),
   latestRelease: {
     version: "v2.001",
     date: "1 Feb 2021"
@@ -47,14 +32,7 @@ Across its breadth—from the dense, block-like force of Archivo Black to the ti
   ],
   fontFile: "/assets/fonts/archivo/Archivo-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"], { contextual: true }),
     {
       type: "figures",
       title: "Figures",
@@ -73,14 +51,7 @@ Across its breadth—from the dense, block-like force of Archivo Black to the ti
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,16 +9,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   italic: true,
   glyphCount: 1304,
-  weights: [
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" },
-    { weight: 1000, name: "Extra Black" }
-  ],
+  weights: weights(300, 400, 500, 600, 700, 800, 900, { weight: 1000, name: "Extra Black" }),
   latestRelease: { version: "v1.085", date: "30 Jun 2022" },
   projectUrl: "https://github.com/arrowtype/recursive",
   gFontsUrl: "https://fonts.google.com/specimen/Recursive",

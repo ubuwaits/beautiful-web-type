@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,17 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 3409,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v3.016", date: "17 Jun 2026" },
   projectUrl: "https://github.com/googlefonts/roboto-3-classic",
   gFontsUrl: "https://fonts.google.com/specimen/Roboto",
@@ -34,10 +26,7 @@ Roboto suits software menus, mobile navigation, dashboards, technical documentat
   fontFile: "/assets/fonts/roboto/Roboto.woff2",
   features: [
     { type: "axis", title: "Width", axis: "wdth", text: "Width", values: [75, 87.5, 100] },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["fi", "fl", "ffi", "ffl"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["ff", "st", "ſt"]

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,12 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 561,
   italic: true,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" }
-  ],
+  weights: weights(400, 500, 600, 700),
   latestRelease: { version: "v2.000", date: "31 Jul 2026" },
   projectUrl: "https://github.com/ertekinno/libre-caslon-condensed",
   gFontsUrl: "https://fonts.google.com/specimen/Libre+Caslon+Condensed",
@@ -27,10 +24,7 @@ Libre Caslon Condensed brings the character of an English Old Style to settings 
   familyFaces: ["Libre Caslon Text", "Libre Caslon Display"],
   fontFile: "/assets/fonts/libre-caslon-condensed/LibreCaslonCondensed.woff2",
   features: [
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["ct", "st", "fb", "ft"]
@@ -49,10 +43,7 @@ Libre Caslon Condensed brings the character of an English Old Style to settings 
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison", title: "Stylistic Set 01", code: "font-feature-settings: 'ss01';",
       before: { italic: true, features: { ss01: 0 } }, after: { italic: true, features: { ss01: 1 } },

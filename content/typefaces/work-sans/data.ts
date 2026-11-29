@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,44 +11,17 @@ const typeface: TypefaceData = {
   glyphCount: 1349,
   italic: true,
   smallcap: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 200,
-      name: "ExtraLight"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "SemiBold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "ExtraBold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(
+    100,
+    { weight: 200, name: "ExtraLight" },
+    300,
+    400,
+    500,
+    { weight: 600, name: "SemiBold" },
+    700,
+    { weight: 800, name: "ExtraBold" },
+    900
+  ),
   latestRelease: {
     version: "v2.012",
     date: "20 Oct 2021"
@@ -65,14 +40,7 @@ Its anatomy is governed by an earthy, workmanlike directness. Where mid-century 
 The character of Huang’s design changes across its nine-weight variable spectrum. Rather than enforcing a rigid, unyielding skeleton from hairline to heavy, Work Sans breathes with optical purpose: at its gossamer extremities, the forms adopt an airy, architectural delicacy, while at the heavier terminus—culminating in an exuberant, monolithic Black—the letters pack together with the punchy, broadsheet swagger of early poster display. Furnished with thoughtful ligatures, tabular figures, and an agile variable architecture, the family has become a versatile option for interface and editorial design.`,
   fontFile: "/assets/fonts/work-sans/WorkSans-Variable.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -107,14 +75,7 @@ The character of Huang’s design changes across its nine-weight variable spectr
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

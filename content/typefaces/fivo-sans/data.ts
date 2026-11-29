@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,36 +9,7 @@ const typeface: TypefaceData = {
   styles: 14,
   glyphCount: 361,
   italic: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Heavy"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(100, 300, 400, 500, 700, { weight: 800, name: "Heavy" }, 900),
   latestRelease: {
     version: "v1.0",
     date: "30 Jun 2017"

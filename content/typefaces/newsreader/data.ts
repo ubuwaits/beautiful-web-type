@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,15 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 658,
   italic: true,
-  weights: [
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" }
-  ],
+  weights: weights(200, 300, 400, 500, 600, 700, 800),
   latestRelease: { version: "v1.003", date: "26 Nov 2020" },
   projectUrl: "https://github.com/productiontype/Newsreader",
   gFontsUrl: "https://fonts.google.com/specimen/Newsreader",
@@ -30,14 +24,7 @@ Newsreader suits continuous prose, long-form digital essays, e-readers, scholarl
   fontFile: "/assets/fonts/newsreader/Newsreader.woff2",
   features: [
     { type: "axis", title: "Optical Size", axis: "opsz", text: "Optical", values: [6, 18, 72] },
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "figures",
       title: "Figures",
@@ -47,14 +34,7 @@ Newsreader suits continuous prose, long-form digital essays, e-readers, scholarl
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["No", "no"]
-    },
+    ordinals(["No", "no"]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,18 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 948,
   italic: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" },
-    { weight: 1000, name: "Extra Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900, { weight: 1000, name: "Extra Black" }),
   latestRelease: { version: "v3.200", date: "30 Jun 2023" },
   projectUrl: "https://github.com/googlefonts/roboto-flex",
   gFontsUrl: "https://fonts.google.com/specimen/Roboto+Flex",
@@ -38,10 +29,7 @@ Flex also lets the typographer adjust those details individually. The lowercase 
     { type: "axis", title: "Descender Depth", axis: "YTDE", axes: { opsz: 48 }, text: "dipping", values: [-98, -203, -305] },
     { type: "axis", title: "Figure Height", axis: "YTFI", axes: { opsz: 48 }, text: "May 24", values: [560, 738, 788] },
     { type: "axis", title: "Grade", axis: "GRAD", axes: { opsz: 48 }, text: "Grade", values: [-200, 0, 150] },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["fi", "fl", "ffi", "ffl"]),
     {
       type: "figures", title: "Figures",
       examples: [

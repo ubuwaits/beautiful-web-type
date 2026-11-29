@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,44 +10,17 @@ const typeface: TypefaceData = {
   styles: 18,
   glyphCount: 1007,
   italic: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 200,
-      name: "Extra-Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi-Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra-Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(
+    100,
+    { weight: 200, name: "Extra-Light" },
+    300,
+    400,
+    500,
+    { weight: 600, name: "Semi-Bold" },
+    700,
+    { weight: 800, name: "Extra-Bold" },
+    900
+  ),
   latestRelease: {
     version: "v3.000",
     date: "27 Aug 2025"
@@ -64,14 +39,7 @@ Where the historical foundry metal was cast predominantly in authoritative, heav
 Typographically, Libre Franklin’s character set extends beyond the Latin alphabet, incorporating a resonant Cyrillic script designed by Alexei Vanyashin alongside a full complement of tabular and proportional figures. The United States Web Design System used it as the basis for <em>Public Sans</em>, adapting its outlines for federal websites and services.`,
   fontFile: "/assets/fonts/libre-franklin/LibreFranklin-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"], { contextual: true }),
     {
       type: "figures",
       title: "Figures",
@@ -86,14 +54,7 @@ Typographically, Libre Franklin’s character set extends beyond the Latin alpha
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    }
+    ordinals(["3a", "4o", "No."])
   ],
 };
 

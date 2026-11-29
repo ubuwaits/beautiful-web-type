@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,40 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 736,
   italic: true,
-  weights: [
-    {
-      weight: 200,
-      name: "Extra Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: {
     version: "v2.000",
     date: "11 Sep 2024"
@@ -75,28 +44,7 @@ Hubot Sans brings its angular, modular character to developer platforms, gaming 
         125
       ]
     },
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: {
-        features: {
-          liga: 0
-        }
-      },
-      after: {
-        features: {
-          liga: 1
-        }
-      },
-      examples: [
-        "ff",
-        "fi",
-        "fl",
-        "ffi",
-        "ffl"
-      ]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "figures",
       title: "Figures",
@@ -178,25 +126,7 @@ Hubot Sans brings its angular, modular character to developer platforms, gaming 
         }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: {
-        features: {
-          ordn: 0
-        }
-      },
-      after: {
-        features: {
-          ordn: 1
-        }
-      },
-      examples: [
-        "1st",
-        "3a"
-      ]
-    },
+    ordinals(["1st", "3a"]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

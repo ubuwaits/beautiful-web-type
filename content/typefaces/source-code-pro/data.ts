@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,36 +10,15 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 1568,
   italic: true,
-  weights: [
-    {
-      weight: 200,
-      name: "ExtraLight"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "SemiBold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(
+    { weight: 200, name: "ExtraLight" },
+    300,
+    400,
+    500,
+    { weight: 600, name: "SemiBold" },
+    700,
+    900
+  ),
   latestRelease: {
     version: "v1.026",
     date: "12 Apr 2023"
@@ -79,14 +60,7 @@ Source Code Pro suits code editors, command-line interfaces, data tables, and te
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["1st", "3a"]
-    },
+    ordinals(["1st", "3a"]),
     {
       type: "comparison",
       title: "Stylistic Sets",

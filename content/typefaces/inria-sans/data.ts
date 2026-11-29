@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,20 +10,7 @@ const typeface: TypefaceData = {
   styles: 6,
   glyphCount: 591,
   italic: true,
-  weights: [
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(300, 400, 700),
   latestRelease: {
     version: "v1.200",
     date: "11 Jan 2018"
@@ -42,14 +31,7 @@ Inria Sans has a true cursive italic with forms that differ from the upright des
   ],
   fontFile: "/assets/fonts/inria-sans/InriaSans-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "ffl", "fi", "fl"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fi", "fl"], { contextual: true }),
     {
       type: "figures",
       title: "Figures",
@@ -66,14 +48,7 @@ Inria Sans has a true cursive italic with forms that differ from the upright des
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison",
       title: "Stylistic Sets",

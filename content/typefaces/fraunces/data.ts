@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,44 +10,17 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 698,
   italic: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 200,
-      name: "Extra-Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra-Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(
+    100,
+    { weight: 200, name: "Extra-Light" },
+    300,
+    400,
+    500,
+    600,
+    700,
+    { weight: 800, name: "Extra-Bold" },
+    900
+  ),
   latestRelease: {
     version: "v1.0",
     date: "29 Oct 2020"
@@ -69,14 +44,7 @@ Fraunces divides its utility cleanly across scales. In its heavier, characterful
     { type: "axis", title: "Wonk", axis: "WONK", text: "mnhs&", values: [0, 1] },
     { type: "axis", title: "Softness", axis: "SOFT", text: "Softness", values: [0, 50, 100] },
     { type: "axis", title: "Optical Size", axis: "opsz", text: "Optical", values: [9, 68, 144] },
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"], { contextual: true }),
     {
       type: "figures",
       title: "Figures",

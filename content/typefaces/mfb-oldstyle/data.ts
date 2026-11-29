@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,10 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 2615,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 700, name: "Bold" }
-  ],
+  weights: weights(400, 700),
   latestRelease: { version: "v2.2", date: "3 Nov 2026" },
   projectUrl: "https://github.com/dbenjaminmiller/mfb-oldstyle",
   creator: { name: "Daniel Benjamin Miller", url: "https://github.com/dbenjaminmiller" },
@@ -24,10 +23,7 @@ The upright combines open counters and a generous x-height with moderate stroke 
 MFB Oldstyle suits books, essays, and scholarly editions. Its small capitals can distinguish abbreviations and running heads, and its old-style figures follow the rhythm of lowercase text. Tabular lining figures align numbers in columns, while polytonic Greek supports editions that set classical passages alongside commentary.`,
   fontFile: "/assets/fonts/mfb-oldstyle/MFBOldstyle-Regular.woff2",
   features: [
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["ff", "ffi", "ffl", "fft"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fft"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["ct", "st"]

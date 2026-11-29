@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,13 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 3247,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" }
-  ],
+  weights: weights(400, 500, 600, 700, 800),
   latestRelease: { version: "v1.002", date: "21 Feb 2026" },
   projectUrl: "https://github.com/octaviopardo/EBGaramond12",
   gFontsUrl: "https://fonts.google.com/specimen/EB+Garamond",
@@ -36,10 +32,7 @@ EB Garamond’s sixteenth-century proportions suit sustained literary and academ
       type: "comparison", title: "Petite Capitals", code: "font-feature-settings: 'pcap';",
       before: { features: { pcap: 0 } }, after: { features: { pcap: 1 } }, examples: ["Abcde"]
     },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["Th", "ct", "st", "Qy"]
@@ -63,10 +56,7 @@ EB Garamond’s sixteenth-century proportions suit sustained literary and academ
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["1st", "3a"]
-    },
+    ordinals(["1st", "3a"]),
     {
       type: "comparison", title: "Swashes", code: "font-feature-settings: 'swsh';",
       before: { italic: true, features: { swsh: 0 } }, after: { italic: true, features: { swsh: 1 } }, examples: ["ABC", "QRS"]

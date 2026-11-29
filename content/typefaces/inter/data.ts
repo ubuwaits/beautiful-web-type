@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,44 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 2937,
   italic: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 200,
-      name: "Extra Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: {
     version: "v4.1",
     date: "16 Nov 2024"
@@ -97,14 +62,7 @@ Inter’s domain is firmly anchored in functional digital spaces: user interface
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,12 +9,7 @@ const typeface: TypefaceData = {
   styles: 8,
   glyphCount: 1385,
   italic: true,
-  weights: [
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 700, name: "Bold" }
-  ],
+  weights: weights(300, 400, 500, 700),
   latestRelease: { version: "V1.5.0", date: "4 Nov 2026" },
   projectUrl: "https://github.com/intel/intel-one-mono",
   gFontsUrl: "https://fonts.google.com/specimen/Intel+One+Mono",

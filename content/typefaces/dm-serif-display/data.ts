@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,7 +10,7 @@ const typeface: TypefaceData = {
   styles: 2,
   glyphCount: 355,
   italic: true,
-  weights: [{ weight: 400, name: "Regular" }],
+  weights: weights(400),
   latestRelease: { version: "v5.200", date: "16 Oct 2019" },
   projectUrl: "https://github.com/googlefonts/dm-fonts",
   gFontsUrl: "https://fonts.google.com/specimen/DM+Serif+Display",
@@ -22,10 +24,7 @@ DM Serif Display suits editorial mastheads, prominent web headings, book jackets
   familyFaces: ["DM Sans", "DM Serif Text"],
   fontFile: "/assets/fonts/dm-serif-display/DMSerifDisplay-Regular.woff2",
   features: [
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["ff", "fi", "fl"]
-    },
+    standardLigatures(["ff", "fi", "fl"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: { dlig: 0 } }, after: { features: { dlig: 1 } }, examples: ["fb", "fh", "fj", "fk"]
@@ -38,10 +37,7 @@ DM Serif Display suits editorial mastheads, prominent web headings, book jackets
         { text: "1234", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["3a", "4o"]
-    }
+    ordinals(["3a", "4o"])
   ]
 };
 

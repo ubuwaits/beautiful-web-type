@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,44 +10,17 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 1172,
   italic: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 200,
-      name: "Extra-Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi-Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra-Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(
+    100,
+    { weight: 200, name: "Extra-Light" },
+    300,
+    400,
+    500,
+    { weight: 600, name: "Semi-Bold" },
+    700,
+    { weight: 800, name: "Extra-Bold" },
+    900
+  ),
   latestRelease: {
     version: "v1.012",
     date: "18 Nov 2025"
@@ -65,14 +40,7 @@ On the page or screen, Commissioner derives its poise from its classical cadence
   fontFile: "/assets/fonts/commissioner/glyphs-regular.woff2",
   glyphSource: "/assets/fonts/commissioner/Commissioner[FLAR,VOLM,wght].woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"], { contextual: true }),
     {
       type: "comparison",
       title: "Contextual Alternates",
@@ -95,14 +63,7 @@ On the page or screen, Commissioner derives its poise from its classical cadence
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,16 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 606,
   italic: true,
-  weights: [
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v1.800", date: "3 Mar 2026" },
   projectUrl: "https://github.com/zalando/sans",
   gFontsUrl: "https://fonts.google.com/specimen/Zalando+Sans",
@@ -32,14 +25,7 @@ Zalando Sans suits retail interfaces, digital campaigns, advertising layouts, an
   features: [
     { type: "axis", title: "Width", axis: "wdth", text: "Shape", values: [75, 100, 125] },
     { type: "axis", title: "Slant", axis: "slnt", text: "Motion", values: [0, -5, -10] },
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1 } },
-      examples: ["fi", "fl"]
-    },
+    standardLigatures(["fi", "fl"]),
     {
       type: "figures",
       title: "Figures",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,36 +10,15 @@ const typeface: TypefaceData = {
   styles: 14,
   glyphCount: 561,
   italic: true,
-  weights: [
-    {
-      weight: 200,
-      name: "Thin"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Book"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "SemiBold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 900,
-      name: "Heavy"
-    }
-  ],
+  weights: weights(
+    { weight: 200, name: "Thin" },
+    300,
+    { weight: 400, name: "Book" },
+    500,
+    { weight: 600, name: "SemiBold" },
+    700,
+    { weight: 900, name: "Heavy" }
+  ),
   latestRelease: {
     version: "v1.0",
     date: "16 Jun 2014"
@@ -55,14 +36,7 @@ Anatomically, Cooper Hewitt occupies a thoughtful middle ground between the abso
 Across its seven weights and accompanying obliques—from the gossamer draughtsmanship of the Thin to the solid, block-like presence of the Heavy—the family maintains an unwavering institutional poise. It does not chase the calligraphic idiosyncrasies of a humanist book hand, nor does it collapse into the antiseptic anonymity that so often haunts twentieth-century corporate grotesques. Instead, it offers a distilled, contemporary clarity rooted in the American industrial vernacular yet calibrated for the digital screen.`,
   fontFile: "/assets/fonts/cooper-hewitt/CooperHewitt-Book.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["fi", "fl"]
-    },
+    standardLigatures(["fi", "fl"], { contextual: true }),
     {
       type: "figures",
       title: "Figures",
@@ -72,14 +46,7 @@ Across its seven weights and accompanying obliques—from the gossamer draughtsm
         { text: "1/2 3/4", label: "Fractions: 'frac'", options: { features: { frac: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison",
       title: "Capital Spacing",

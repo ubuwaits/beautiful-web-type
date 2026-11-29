@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,16 +10,7 @@ const typeface: TypefaceData = {
   styles: 4,
   glyphCount: 765,
   italic: true,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(400, 700),
   latestRelease: {
     version: "v1.003",
     date: "22 Jan 2025"
@@ -70,14 +63,7 @@ Available in Regular and Bold, each accompanied by a matching italic, Space Mono
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison",
       title: "Stylistic Sets",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,17 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 734,
   italic: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "1.0.3", date: "18 Nov 2026" },
   projectUrl: "https://allo.joshpuckett.me/",
   creator: { name: "Josh Puckett", url: "https://joshpuckett.me/" },
@@ -55,11 +47,7 @@ Allo suits product interfaces and documentation that share a typographic voice w
       before: { features: { calt: 0 } }, after: { features: { calt: 1 } },
       examples: ["->", "<-", "[ABC]"]
     },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } },
-      examples: ["tt", "ff", "tf", "ft"]
-    }
+    standardLigatures(["tt", "ff", "tf", "ft"])
   ]
 };
 

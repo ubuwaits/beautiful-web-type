@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,16 +9,7 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: 2,
   glyphCount: 348,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(400, 700),
   latestRelease: {
     version: "v1.000",
     date: "1 Apr 2024"
@@ -34,14 +27,7 @@ The anatomy of the face is shaped by acute stroke contrast and chiseled, angular
 Messapia’s contrast and assertive detailing come into focus in exhibition identities, cultural monographs, packaging, and literary mastheads. Short passages and isolated titles give its pointed spurs and sculptural junctions room to register, allowing the lettering to establish an outspoken, architectural presence.`,
   fontFile: "/assets/fonts/messapia/Messapia-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "fi", "fl"]
-    },
+    standardLigatures(["ff", "fi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -60,14 +46,7 @@ Messapia’s contrast and assertive detailing come into focus in exhibition iden
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o"]
-    }
+    ordinals(["3a", "4o"])
   ],
 };
 

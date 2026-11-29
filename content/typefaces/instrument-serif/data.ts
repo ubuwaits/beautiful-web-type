@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,12 +10,7 @@ const typeface: TypefaceData = {
   styles: 1,
   glyphCount: 377,
   italic: true,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    }
-  ],
+  weights: weights(400),
   latestRelease: {
     version: "v1.000",
     date: "20 Mar 2023"
@@ -35,14 +32,7 @@ In its cursive italic, the design casts off all remaining reserve. Raking forwar
   ],
   fontFile: "/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ffi", "ffl", "fi", "fl"]
-    },
+    standardLigatures(["ffi", "ffl", "fi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -57,14 +47,7 @@ In its cursive italic, the design casts off all remaining reserve. Raking forwar
       options: { direction: "auto", features: "normal" },
       examples: [{ text: "1234567890", label: "Proportional Lining (default)" }]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison",
       title: "Stylistic Sets",

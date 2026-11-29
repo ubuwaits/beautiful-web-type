@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,12 +9,12 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: "Variable",
   glyphCount: 451,
-  weights: [
+  weights: weights(
     { weight: 100, name: "Light" },
     { weight: 340, name: "Regular" },
-    { weight: 700, name: "Bold" },
+    700,
     { weight: 1000, name: "Black" }
-  ],
+  ),
   latestRelease: { version: "v1.000", date: "23 May 2026" },
   projectUrl: "https://dotcolon.net/fonts/mioya/",
   creator: { name: "Sora Sagano", url: "https://dotcolon.net/" },
@@ -25,10 +27,7 @@ Mioya suits book jackets, packaging, cultural posters, and editorial headings th
   glyphSource: "/assets/fonts/mioya/MioyaVF.woff2",
   fontFile: "/assets/fonts/mioya/glyphs-regular.woff2",
   features: [
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl"]
-    },
+    standardLigatures(["fi", "fl"]),
     {
       type: "figures", title: "Figures",
       examples: [

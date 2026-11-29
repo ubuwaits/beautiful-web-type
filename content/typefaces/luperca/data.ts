@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,7 +8,7 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: "Variable",
   glyphCount: 337,
-  weights: [{ weight: 400, name: "Regular" }],
+  weights: weights(400),
   latestRelease: { version: "v1.000", date: "17 Dec 2025" },
   projectUrl: "https://www.tunera.xyz/fonts/luperca/",
   creator: { name: "Ariel Martín Pérez", url: "https://tainome.com/" },

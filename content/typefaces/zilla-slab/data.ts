@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,28 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 1056,
   italic: true,
   smallcap: true,
-  weights: [
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi-Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(300, 400, 500, { weight: 600, name: "Semi-Bold" }, 700),
   latestRelease: {
     version: "v1.002",
     date: "23 Aug 2017"
@@ -49,14 +30,7 @@ Anatomically, the design reinterprets the nineteenth-century Egyptian vernacular
 Biľak and Djurek furnished the family with true cursive italics, whose dynamic entry strokes and chirographic exits introduce a spirited, conversational counterpoint alongside the upright roman. Expanding across five finely calibrated weights—and enriched by the theatrical verve of <em>Zilla Slab Highlight</em>, which captures the blunt friction of an editorial highlighter across printed proof-sheets—the family operates across a range of editorial and branding settings.`,
   fontFile: "/assets/fonts/zilla-slab/ZillaSlab-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "ffl", "fi", "fl"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fi", "fl"], { contextual: true }),
     {
       type: "figures",
       title: "Figures",
@@ -94,14 +68,7 @@ Biľak and Djurek furnished the family with true cursive italics, whose dynamic 
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["1st", "3a"]
-    },
+    ordinals(["1st", "3a"]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,52 +11,19 @@ const typeface: TypefaceData = {
   glyphCount: 4577,
   italic: true,
   smallcap: true,
-  weights: [
-    {
-      weight: 100,
-      name: "Thin"
-    },
-    {
-      weight: 200,
-      name: "UltraLight"
-    },
-    {
-      weight: 250,
-      name: "ExtraLight"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 350,
-      name: "Book"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "SemiBold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "ExtraBold"
-    },
-    {
-      weight: 900,
-      name: "Heavy"
-    }
-  ],
+  weights: weights(
+    100,
+    { weight: 200, name: "UltraLight" },
+    { weight: 250, name: "ExtraLight" },
+    300,
+    { weight: 350, name: "Book" },
+    400,
+    500,
+    { weight: 600, name: "SemiBold" },
+    700,
+    { weight: 800, name: "ExtraBold" },
+    { weight: 900, name: "Heavy" }
+  ),
   latestRelease: {
     version: "v1.001",
     date: "20 Mar 2018"
@@ -72,14 +41,7 @@ Inheriting the energetic, humanist anatomy of its forebears, FiraGO shuns the ri
 A central part of FiraGO’s design is its support for multiple writing systems. Conceived to navigate a multilingual world, the system harmonizes Latin, Cyrillic, Greek, Georgian, Arabic, Devanagari, Hebrew, and Thai into a coordinated family. Rather than forcing these varied writing traditions into a single set of Latin proportions, the designers honored the native stroke dynamics and optical weights of each respective hand, yielding an even, cohesive texture across script boundaries.`,
   fontFile: "/assets/fonts/firago/FiraGO-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "ffl", "fi", "fl"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -113,14 +75,7 @@ A central part of FiraGO’s design is its support for multiple writing systems.
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

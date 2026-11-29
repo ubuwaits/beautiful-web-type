@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,24 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 892,
   italic: true,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(400, 500, 600, 700),
   latestRelease: {
     version: "v.3021",
     date: "22 Oct 2025"
@@ -44,14 +29,7 @@ The anatomy of the letterform is animated by a contrast: the organic warmth of b
 Lora’s italic makes its calligraphic influences more visible. The cursive hand has fluid loops, asymmetrical entries, and lively exits that provide a distinct contrast alongside the upright text. Supported by native fluency across both Latin and Cyrillic scripts and matured into a responsive variable architecture, the family avoids the sterile uniformity of modern corporate types.`,
   fontFile: "/assets/fonts/lora/Lora-VF.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["fi", "fl"]
-    },
+    standardLigatures(["fi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Contextual Alternates",
@@ -70,14 +48,7 @@ Lora’s italic makes its calligraphic influences more visible. The cursive hand
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

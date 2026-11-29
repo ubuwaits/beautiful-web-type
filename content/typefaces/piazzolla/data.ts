@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,17 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 2328,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v2.005", date: "13 Jan 2022" },
   projectUrl: "https://github.com/huertatipografica/piazzolla",
   gFontsUrl: "https://fonts.google.com/specimen/Piazzolla",
@@ -38,10 +30,7 @@ Piazzolla suits long-form editorial publishing: literary journals, monographs, p
       type: "comparison", title: "Small Capitals", code: "font-feature-settings: 'smcp';",
       before: { features: { smcp: 0 } }, after: { features: { smcp: 1 } }, examples: ["Abcde"]
     },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl", "λλ"]
-    },
+    standardLigatures(["fi", "fl", "λλ"]),
     {
       type: "figures", title: "Figures",
       examples: [
@@ -57,10 +46,7 @@ Piazzolla suits long-form editorial publishing: literary journals, monographs, p
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["1st", "3a"]
-    },
+    ordinals(["1st", "3a"]),
     {
       type: "comparison", title: "Stylistic Sets", code: "font-feature-settings: 'ss--';",
       examples: [

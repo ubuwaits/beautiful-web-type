@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,15 +9,7 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: "Variable",
   glyphCount: 597,
-  weights: [
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" }
-  ],
+  weights: weights(200, 300, 400, 500, 600, 700, 800),
   latestRelease: { version: "v1.001", date: "19 Jul 2023" },
   projectUrl: "https://github.com/ateliertriay/bricolage",
   gFontsUrl: "https://fonts.google.com/specimen/Bricolage+Grotesque",
@@ -47,14 +41,7 @@ Bricolage Grotesque’s vocal, syncopated rhythm suits posters, editorial masthe
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["No."]
-    },
+    ordinals(["No."]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

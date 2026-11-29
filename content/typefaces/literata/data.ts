@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,16 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 1789,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(200, 300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "3.103", date: "19 May 2023" },
   projectUrl: "https://github.com/googlefonts/literata",
   gFontsUrl: "https://fonts.google.com/specimen/Literata",
@@ -32,10 +25,7 @@ Optical sizing came with Literata’s third release. At footnote sizes, the fine
   fontFile: "/assets/fonts/literata/Literata.woff2",
   features: [
     { type: "axis", title: "Optical Size", axis: "opsz", text: "Page", values: [7, 12, 36, 72] },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl", "ffi"]
-    },
+    standardLigatures(["fi", "fl", "ffi"]),
     {
       type: "comparison", title: "Discretionary Ligatures", code: "font-feature-settings: 'dlig';",
       before: { features: "normal" }, after: { features: { dlig: 1 } }, examples: ["ct", "st"]

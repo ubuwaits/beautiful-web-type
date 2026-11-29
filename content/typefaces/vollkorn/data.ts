@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,32 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 2303,
   italic: true,
   smallcap: true,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "SemiBold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "ExtraBold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(400, 500, { weight: 600, name: "SemiBold" }, 700, { weight: 800, name: "ExtraBold" }, 900),
   latestRelease: {
     version: "v5.001",
     date: "1 Dec 2021"
@@ -53,14 +30,7 @@ The anatomy of the letterform is distinguished by its grounded, physical constit
 Over years of quiet, devoted stewardship, Althausen nurtured Vollkorn from a modest two-style experiment into a broad typographic system. Its companion italic refuses the passive compromise of a tilted roman; it rolls forward as a spirited cursive hand, punctuated by lively ball terminals and dynamic transitions that lend genuine vocal friction and polyphonic contrast to citations and dialogue. Furnished with true small capitals, proportional oldstyle figures, a complete suite of weights, and native fluency across Latin, Cyrillic, and Greek, it supports a range of literary and editorial settings.`,
   fontFile: "/assets/fonts/vollkorn/Vollkorn-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "ffl", "fi", "fl"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -94,14 +64,7 @@ Over years of quiet, devoted stewardship, Althausen nurtured Vollkorn from a mod
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

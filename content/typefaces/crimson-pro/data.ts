@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,36 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 833,
   italic: true,
-  weights: [
-    {
-      weight: 200,
-      name: "Extra Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(200, 300, 400, 500, 700, 800, 900),
   latestRelease: {
     version: "v1.004",
     date: "8 Oct 2026"
@@ -56,14 +29,7 @@ The anatomy of the letterform is rooted firmly in the Garalde tradition, guided 
 Technically, Le Bailly re-engineered the family into an adaptable variable system with continuous axes for weight and optical size. The optical size axis is particularly vital to its literary utility: at smaller text grades, hairlines are reinforced, spacing is relaxed, and proportions widen to preserve legibility at micro-sizes; at larger display settings, the stroke contrast sharpens and details tighten into a more formal editorial voice. Its true cursive italic departs briskly from the upright roman, rolling forward with fluid entry and exit strokes that provide genuine vocal contrast for citations and dialogue. Furnished with true small capitals, fractions, oldstyle and lining figures, and comprehensive linguistic coverage across extended Latin, Crimson Pro operates as a dependable workhorse for academic monographs, literary journals, and long-form digital essays.`,
   fontFile: "/assets/fonts/crimson-pro/CrimsonPro-Roman-VF.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ffi", "fl"]
-    },
+    standardLigatures(["ffi", "fl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -89,14 +55,7 @@ Technically, Le Bailly re-engineered the family into an adaptable variable syste
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

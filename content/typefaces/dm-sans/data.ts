@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,18 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 486,
   italic: true,
-  weights: [
-    { weight: 100, name: "Thin" },
-    { weight: 200, name: "Extra Light" },
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" },
-    { weight: 1000, name: "Extra Black" }
-  ],
+  weights: weights(100, 200, 300, 400, 500, 600, 700, 800, 900, { weight: 1000, name: "Extra Black" }),
   latestRelease: { version: "v4.004", date: "14 Jun 2023" },
   projectUrl: "https://github.com/googlefonts/dm-fonts",
   gFontsUrl: "https://fonts.google.com/specimen/DM+Sans",
@@ -34,10 +25,7 @@ DM Sans works well in product design systems, application interfaces, dashboards
   fontFile: "/assets/fonts/dm-sans/DMSans.woff2",
   features: [
     { type: "axis", title: "Optical Size", axis: "opsz", text: "Optical", values: [9, 24, 40] },
-    {
-      type: "comparison", title: "Standard Ligatures", code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } }, after: { features: { liga: 1 } }, examples: ["fi", "fl"]
-    },
+    standardLigatures(["fi", "fl"]),
     {
       type: "figures", title: "Figures",
       examples: [
@@ -48,10 +36,7 @@ DM Sans works well in product design systems, application interfaces, dashboards
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison", title: "Ordinals", code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } }, after: { features: { ordn: 1 } }, examples: ["3a", "4o"]
-    },
+    ordinals(["3a", "4o"]),
     {
       type: "comparison", title: "Stylistic Sets", code: "font-feature-settings: 'ss--';",
       before: { features: "normal" },

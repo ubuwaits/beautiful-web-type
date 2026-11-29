@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,15 +8,7 @@ const typeface: TypefaceData = {
   category: "Sans-Serif",
   styles: "Variable",
   glyphCount: 1181,
-  weights: [
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v4.000", date: "9 Jul 2025" },
   projectUrl: "https://github.com/tiktok/TikTokSans",
   gFontsUrl: "https://fonts.google.com/specimen/TikTok+Sans",

@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -10,15 +12,7 @@ const typeface: TypefaceData = {
   glyphCount: 2304,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 360, name: "Semi Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights({ weight: 360, name: "Semi Light" }, 400, 500, 600, 700, 800, 900),
   latestRelease: {
     version: "v2.203",
     date: "12 Nov 2024"
@@ -40,14 +34,7 @@ Playfair’s optical-size axis runs from 5 to 1200. Its weight and width can be 
   glyphSource: "/assets/fonts/playfair/PlayfairRomanVF.woff2",
   fontFile: "/assets/fonts/playfair/glyphs-regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "fi", "fl", "ffl"]
-    },
+    standardLigatures(["ff", "ffi", "fi", "fl", "ffl"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -83,14 +70,7 @@ Playfair’s optical-size axis runs from 5 to 1200. Its weight and width can be 
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    },
+    ordinals(["3a", "4o", "No."]),
     {
       type: "comparison",
       title: "Stylistic Sets",

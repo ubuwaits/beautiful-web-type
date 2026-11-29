@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,28 +11,7 @@ const typeface: TypefaceData = {
   glyphCount: 2172,
   italic: true,
   smallcap: true,
-  weights: [
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    },
-    {
-      weight: 800,
-      name: "Extra-Bold"
-    },
-    {
-      weight: 900,
-      name: "Black"
-    }
-  ],
+  weights: weights(400, 500, 700, { weight: 800, name: "Extra-Bold" }, 900),
   latestRelease: {
     version: "v2.009",
     date: "8 Jan 2021"
@@ -52,14 +33,7 @@ Where many digital romans treat their italic as an obedient, tilted concession, 
   ],
   fontFile: "/assets/fonts/alegreya/Alegreya-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ff", "ffi", "ffl", "fi", "Th"]
-    },
+    standardLigatures(["ff", "ffi", "ffl", "fi", "Th"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -85,14 +59,7 @@ Where many digital romans treat their italic as an obedient, tilted concession, 
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["1st", "3a"]
-    },
+    ordinals(["1st", "3a"]),
     {
       type: "comparison",
       title: "Stylistic Sets",

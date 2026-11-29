@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,14 +9,7 @@ const typeface: TypefaceData = {
   category: "Sans-Serif",
   styles: "Variable",
   glyphCount: 545,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(400, 500, 600, 700, 800, 900),
   latestRelease: { version: "v1.0", date: "27 Mar 2026" },
   projectUrl: "https://github.com/strichpunkt-design/Strichpunkt_Sans",
   gFontsUrl: "https://fonts.google.com/specimen/Strichpunkt+Sans",
@@ -58,14 +53,7 @@ Across its weight spectrum, Strichpunkt Sans shifts between text setting and dis
         { text: "123", reference: "H", label: "Superscripts: 'sups'", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["1a", "2o"]
-    },
+    ordinals(["1a", "2o"]),
     {
       type: "comparison",
       title: "Case Sensitive Forms",

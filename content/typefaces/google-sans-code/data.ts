@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,14 +9,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   italic: true,
   glyphCount: 691,
-  weights: [
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" }
-  ],
+  weights: weights(300, 400, 500, 600, 700, 800),
   latestRelease: { version: "v7.001", date: "9 Jun 2026" },
   projectUrl: "https://github.com/googlefonts/googlesans-code",
   gFontsUrl: "https://fonts.google.com/specimen/Google+Sans+Code",

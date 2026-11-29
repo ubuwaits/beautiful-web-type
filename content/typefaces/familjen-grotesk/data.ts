@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -8,12 +10,7 @@ const typeface: TypefaceData = {
   styles: "Variable",
   glyphCount: 698,
   italic: true,
-  weights: [
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" }
-  ],
+  weights: weights(400, 500, 600, 700),
   latestRelease: { version: "v2.002", date: "17 Jun 2023" },
   projectUrl: "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
   gFontsUrl: "https://fonts.google.com/specimen/Familjen+Grotesk",
@@ -26,14 +23,7 @@ Anatomically, the letterform is defined by the conspicuous presence of deep, chi
 Spanning a variable weight spectrum from Regular to Bold—complemented by corresponding italics—Familjen Grotesk shifts easily across applications. In short-to-medium passages of interface text or technical captions, its open counters and optical notches preserve clarity. When scaled up to mastheads, packaging, and posters, those notches become a visible graphic motif. Its compact silhouette and distinctive details suit contemporary editorial design, brand identities, and responsive digital environments.`,
   fontFile: "/assets/fonts/familjen-grotesk/FamiljenGrotesk.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1 } },
-      examples: ["ff", "fi", "fl", "ffi", "ffl"]
-    },
+    standardLigatures(["ff", "fi", "fl", "ffi", "ffl"]),
     {
       type: "figures",
       title: "Figures",

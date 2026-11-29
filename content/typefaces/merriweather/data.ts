@@ -1,3 +1,4 @@
+import { weights } from "@/content/weights";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -9,15 +10,7 @@ const typeface: TypefaceData = {
   glyphCount: 2384,
   italic: true,
   smallcap: true,
-  weights: [
-    { weight: 300, name: "Light" },
-    { weight: 400, name: "Regular" },
-    { weight: 500, name: "Medium" },
-    { weight: 600, name: "Semi Bold" },
-    { weight: 700, name: "Bold" },
-    { weight: 800, name: "Extra Bold" },
-    { weight: 900, name: "Black" }
-  ],
+  weights: weights(300, 400, 500, 600, 700, 800, 900),
   latestRelease: { version: "2.100", date: "29 Jan 2025" },
   projectUrl: "https://github.com/SorkinType/Merriweather",
   gFontsUrl: "https://fonts.google.com/specimen/Merriweather",

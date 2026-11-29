@@ -1,3 +1,5 @@
+import { weights } from "@/content/weights";
+import { ordinals, standardLigatures } from "@/content/comparisons";
 import type { TypefaceData } from "@/lib/content/types";
 
 const typeface: TypefaceData = {
@@ -7,32 +9,14 @@ const typeface: TypefaceData = {
   category: "Display",
   styles: 6,
   glyphCount: 771,
-  weights: [
-    {
-      weight: 200,
-      name: "Extra-Light"
-    },
-    {
-      weight: 300,
-      name: "Light"
-    },
-    {
-      weight: 400,
-      name: "Regular"
-    },
-    {
-      weight: 500,
-      name: "Medium"
-    },
-    {
-      weight: 600,
-      name: "Semi-Bold"
-    },
-    {
-      weight: 700,
-      name: "Bold"
-    }
-  ],
+  weights: weights(
+    { weight: 200, name: "Extra-Light" },
+    300,
+    400,
+    500,
+    { weight: 600, name: "Semi-Bold" },
+    700
+  ),
   latestRelease: {
     version: "v4.103",
     date: "20 Jul 2023"
@@ -51,14 +35,7 @@ Anatomically, the design is governed by compact proportions, flat-sided stems, a
 Oswald’s compact geometry suits headlines, section headers, navigation bars, and posters, where its narrow proportions give short phrases a strong vertical presence. Over subsequent years, designers Kalapi Gajjar and Alexei Vanyashin expanded Adams’s foundational work, broadening the family into a continuous variable weight axis from Extra Light to Bold alongside extensive Cyrillic and Vietnamese language support.`,
   fontFile: "/assets/fonts/oswald/Oswald-Regular.woff2",
   features: [
-    {
-      type: "comparison",
-      title: "Standard Ligatures",
-      code: "font-feature-settings: 'liga';",
-      before: { features: { liga: 0 } },
-      after: { features: { liga: 1, clig: 1 } },
-      examples: ["ffi", "ffl", "fi", "fl", "ff"]
-    },
+    standardLigatures(["ffi", "ffl", "fi", "fl", "ff"], { contextual: true }),
     {
       type: "comparison",
       title: "Discretionary Ligatures",
@@ -77,14 +54,7 @@ Oswald’s compact geometry suits headlines, section headers, navigation bars, a
         { text: "123", label: "Superscripts: 'sups'", reference: "H", options: { features: { sups: 1 } } }
       ]
     },
-    {
-      type: "comparison",
-      title: "Ordinals",
-      code: "font-feature-settings: 'ordn';",
-      before: { features: { ordn: 0 } },
-      after: { features: { ordn: 1 } },
-      examples: ["3a", "4o", "No."]
-    }
+    ordinals(["3a", "4o", "No."])
   ],
 };
 
