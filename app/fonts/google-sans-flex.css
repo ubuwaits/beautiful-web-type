@@ -6,6 +6,11 @@
   font-family: var(--google-sans-flex) !important;
 }
 
+/* WebKit ignores the slant when it is set on the font face. */
+.google-sans-flex :is(em, .italic) {
+  font-variation-settings: "slnt" -10;
+}
+
 @font-face {
   font-family: "Google Sans Flex";
   font-style: normal;
@@ -19,6 +24,5 @@
   font-style: italic;
   font-weight: 1 1000;
   font-stretch: 25% 151%;
-  font-variation-settings: "slnt" -10;
   src: url("/assets/fonts/google-sans-flex/GoogleSansFlex.woff2") format("woff2");
 }

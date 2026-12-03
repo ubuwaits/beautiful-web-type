@@ -140,6 +140,19 @@ test("uses Mioya’s named Regular across the catalog and specimen", async ({ pa
   await expect(page.locator("#glyph-grid button")).toHaveCount(451);
 });
 
+test("renders Google Sans Flex specimens with the font’s italic slant", async ({ page }) => {
+  await page.goto("/google-sans-flex/");
+  const weight = page.locator("[data-weight-row] em").first();
+  const headline = page.locator("#headlines h1.italic").first();
+  await expect(weight).toHaveCSS("font-variation-settings", '"slnt" -10');
+  await expect(headline).toHaveCSS("font-variation-settings", '"slnt" -10');
+  await expect(page.locator("#headlines h1:not(.italic)").first()).toHaveCSS("font-variation-settings", "normal");
+
+  const italic = await weight.screenshot();
+  await weight.evaluate((sample) => sample.style.fontVariationSettings = '"slnt" 0');
+  expect((await weight.screenshot()).equals(italic)).toBe(false);
+});
+
 test("renders intermediate Roboto Flex weights in roman and italic", async ({ page }) => {
   await page.goto("/roboto-flex/");
   const tester = page.getByRole("textbox", { name: "Try Roboto Flex" });
