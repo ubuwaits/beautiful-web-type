@@ -18,3 +18,14 @@
 @utility layout-grid {
   @apply grid grid-cols-12 items-start gap-(--gutter) mx-auto mb-(--gutter);
 }
+
+.typeface-description p + p {
+  margin-block-start: 1lh;
+}
+
+@media (min-width: 1105px) {
+  .typeface-description [data-column-start] {
+    break-before: column;
+    margin-block-start: 0;
+  }
+}

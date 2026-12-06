@@ -199,3 +199,45 @@ test("activates a distant card's preview font when it receives keyboard focus", 
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
   await expect(link).toBeFocused();
 });
+
+test("about columns align at the top and leave two lines on either side of a paragraph split", async ({ page }) => {
+  await page.setViewportSize({ width: 1726, height: 900 });
+  for (const slug of ["geist-sans", "alegreya-sans"]) {
+    await page.goto(`/${slug}/`);
+    const paragraphs = page.locator("#about p");
+    await paragraphs.first().scrollIntoViewIfNeeded();
+    await expectWithinViewport(page);
+    const lineHeight = await paragraphs.first().evaluate(p => parseFloat(getComputedStyle(p).lineHeight));
+    const paragraphsByFragment = await paragraphs.evaluateAll(nodes => nodes.map(node =>
+      Array.from(node.getClientRects(), ({ left, top, bottom, height, width }) => ({ left, top, bottom, height, width }))
+    ));
+    const split = paragraphsByFragment.filter(fragments => fragments.length > 1);
+    if (slug === "alegreya-sans") {
+      expect(split).toHaveLength(1);
+      expect(split[0][0].height).toBe(2 * lineHeight);
+      expect(split[0][1].height).toBeGreaterThanOrEqual(2 * lineHeight);
+    } else {
+      expect(split).toHaveLength(0);
+    }
+    const boxes = paragraphsByFragment.flat();
+    const starts = [...new Set(boxes.map(box => box.left))];
+    expect(starts).toHaveLength(2);
+    const [left, right] = starts.map(start => boxes.filter(box => box.left === start));
+    expect(left[0].width).toBeCloseTo(right[0].width, 1);
+    expect(left[0].top).toBe(right[0].top);
+    expect(left[left.length - 1].bottom).toBeGreaterThanOrEqual(right[right.length - 1].bottom);
+  }
+});
+
+test("typeface descriptions switch to one column at tablet widths", async ({ page }) => {
+  await page.goto("/alegreya-sans/");
+  const paragraphs = page.locator("#about p");
+  for (const [width, columns] of [[1105, 2], [1104, 1], [768, 1], [1105, 2]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expectWithinViewport(page);
+    const starts = await paragraphs.evaluateAll(nodes =>
+      nodes.flatMap(node => Array.from(node.getClientRects(), rect => rect.left))
+    );
+    expect(new Set(starts).size).toBe(columns);
+  }
+});

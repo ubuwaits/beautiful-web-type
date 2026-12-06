@@ -5,6 +5,7 @@ import { InterfaceSpecimens } from "@/components/font-detail/interface-specimens
 
 import { FittedLine, FittedLines } from "@/components/typography/fitted-lines";
 import { GlyphInspector } from "@/components/font-detail/glyph-inspector";
+import { TypefaceDescription } from "@/components/font-detail/typeface-description";
 import { TypefaceWeights } from "@/components/font-detail/typeface-weights";
 import { FittedSpecimenText } from "@/components/typography/fitted-specimen-text";
 import { FontTester } from "@/components/font-detail/font-tester";
@@ -147,12 +148,7 @@ export function TypefaceDetail({ glyphFontFile, text, typeface }: TypefaceDetail
           </div>
 
           <section className="grid scroll-mt-20 grid-cols-12 gap-x-(--gutter)" id="about" aria-label="About the typeface">
-
-            <div className="col-span-12 min-w-0 text-base leading-7 min-[721px]:col-span-8 min-[721px]:col-start-3 min-[721px]:columns-2 min-[721px]:text-xl min-[721px]:leading-8 gap-x-12 [&_code]:[font:inherit] [&>p]:mb-[1lh] [&>p]:text-pretty [&>p]:[orphans:2] [&>p]:[widows:2] [&>p:last-child]:mb-0">
-              {typeface.description.split(/\n\s*\n/).map((paragraph, index) => (
-                <p dangerouslySetInnerHTML={{ __html: paragraph }} key={`${typeface.slug}-description-${index}`} />
-              ))}
-            </div>
+            <TypefaceDescription key={typeface.slug} description={typeface.description} />
           </section>
 
           <div className="flex flex-col justify-center gap-6 examples-words scroll-mt-20" id="words">
