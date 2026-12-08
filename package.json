@@ -52,6 +52,7 @@
       "browserslist": "^4.29.0",
       "brace-expansion": "^1.1.21",
       "compression": "~1.8.2",
+      "cross-spawn": "~7.1.0",
       "fast-uri": "~3.1.9",
       "picomatch": "^4.0.4",
       "postcss": "^8.5.18",
