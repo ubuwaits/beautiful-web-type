@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className="layout-grid mt-8 pt-8 font-(family-name:--ui-face) max-[720px]:gap-6
       [&_h2]:mb-2 [&_h2]:text-base [&_h2]:leading-5 [&_h2]:font-semibold [&_h2]:uppercase
       [&_li]:mb-2 [&_li]:text-base [&_li]:leading-5 [&_li]:font-normal
-      [&_a]:text-neutral-500 dark:[&_a]:text-neutral-400 [&_a:hover]:text-inherit
+      [&_li_a]:text-neutral-500 dark:[&_li_a]:text-neutral-400 [&_li_a:hover]:text-inherit
       border-t border-neutral-200/60 dark:border-neutral-800/80 [border-top-style:solid]">
       {categories.map(({ slug, name }) => (
         <div className={slug === "sans-serif"
