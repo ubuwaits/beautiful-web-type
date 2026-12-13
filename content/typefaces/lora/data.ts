@@ -22,11 +22,13 @@ const typeface: TypefaceData = {
     url: "http://www.cyreal.org"
   },
   summary: "Lora is Cyreal’s calligraphic serif, combining brushed curves, firm serifs, and lively italics for articles, reflective prose, and long-form web reading.",
-  description: `Lora was drawn to inhabit that quiet intersection where the fluid stroke of the brush meets the architectural discipline of the punchcutter. Conceived by Olga Karpushina and developed alongside Alexei Vanyashin through the Cyreal foundry, the face emerged neither as an archaeological replica of eighteenth-century transitional models nor as an exercise in cold screen engineering. Instead, it was crafted to serve the unhurried cadence of modern storytelling and reflective prose. Its calligraphic details give extended text a more informal texture than a strictly geometric or transitional serif.
+  description: `Olga Karpushina drew Lora at Cyreal, developing the family with Alexei Vanyashin. The serif owes much of its character to the movement of a brush, particularly in the way the lowercase strokes change direction and thickness.
 
-The anatomy of the letterform is animated by a contrast: the organic warmth of brushed curves balanced against the crisp, driving horizontal footing of its serifs. Karpushina endowed the strokes with a moderate, supple contrast, allowing stems to swell and taper with the living breath of the hand. Terminals on letters such as <em>c</em>, <em>r</em>, and <em>f</em> curve with a distinct, chirographic inflection, arriving like poised droplets of ink rather than mechanically sheared boundaries. Counters are broad and hospitable, welcoming ambient light deep into the interior of each character, while a generous x-height ensures that the word-silhouette remains intact across low-resolution displays. Along the running measure, Lora weaves a warm, harmonious grey that avoids the blinding dazzle of the Didones, settling instead into an unhurried, rhythmic cadence.
+Follow the curve of the <em>c</em> from its rounded tip through the broad left side to the fine upturned stroke at the bottom. The same movement appears in the shoulder of the <em>r</em> and the hook of the <em>f</em>. The flat feet of the vertical stems give a line of these letters a steady baseline.
 
-Lora’s italic makes its calligraphic influences more visible. The cursive hand has fluid loops, asymmetrical entries, and lively exits that provide a distinct contrast alongside the upright text. Supported by native fluency across both Latin and Cyrillic scripts and matured into a responsive variable architecture, the family avoids the sterile uniformity of modern corporate types.`,
+The italic makes the brushwork more apparent. Loops and long exit strokes change the shapes of whole words, giving emphasis a clear presence in a paragraph. Both roman and italic are available as variable fonts from Regular to Bold, with support for Latin and Cyrillic.
+
+Lora works particularly well in essays, interviews, and fiction, where readers spend time with the italic as well as the roman. A passage of quoted correspondence, for example, can sit in italic at the same size and weight as the surrounding prose.`,
   fontFile: "/assets/fonts/lora/Lora-VF.woff2",
   features: [
     standardLigatures(["fi", "fl"], { contextual: true }),

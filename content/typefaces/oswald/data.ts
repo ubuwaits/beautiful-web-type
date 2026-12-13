@@ -28,11 +28,13 @@ const typeface: TypefaceData = {
     url: "https://fonts.google.com/?query=Vernon+Adams"
   },
   summary: "Oswald reworks early American condensed gothics for screens, offering narrow proportions and variable weight for headlines, navigation, and poster typography.",
-  description: `Oswald was drafted during the early years of the modern web font movement, addressing an immediate, practical deficit in digital typography: the lack of a reliable, condensed gothic built to survive the pixel grid. Conceived in 2011 by the late Vernon Adams, the face looks back to the commercial printing rooms of early-twentieth-century America—specifically Morris Fuller Benton’s Alternate Gothic designs cut for the American Type Founders in 1903. Adams reinterpreted those narrow, space-saving foundry metal forms for desktop and mobile displays, crafting a face intended to deliver headline impact where horizontal real estate was strictly limited.
+  description: `Vernon Adams released Oswald in 2011, adapting the narrow American gothic lettering of the early twentieth century for the web. Its chief reference was Alternate Gothic, a series of condensed types Morris Fuller Benton drew for American Type Founders.
 
-Anatomically, the design is governed by compact proportions, flat-sided stems, and a prominent x-height. Curves resolve with brisk discipline rather than sweeping geometry, and the interior counters remain tight yet defined. Adams adjusted the classic American gothic framework to modern rendering engines by opening the apertures slightly and softening interior junctions, preventing the letterforms from congealing into solid blocks of black at smaller headline sizes. Set along the line, Oswald establishes a firm, vertical cadence. It moves with a clipped, efficient stride, producing a dense texture that commands attention without sprawling laterally across the measure.
+The capital <em>O</em> shows how Oswald saves space. Long, straight sides carry most of the height, with tight curves confined to the top and bottom. The lowercase <em>o</em> follows the same pattern. Even the <em>M</em> and <em>W</em> take up relatively little room beside the other capitals.
 
-Oswald’s compact geometry suits headlines, section headers, navigation bars, and posters, where its narrow proportions give short phrases a strong vertical presence. Over subsequent years, designers Kalapi Gajjar and Alexei Vanyashin expanded Adams’s foundational work, broadening the family into a continuous variable weight axis from Extra Light to Bold alongside extensive Cyrillic and Vietnamese language support.`,
+Six named weights run from ExtraLight to Bold. In the lighter styles, the narrow white spaces between strokes are easy to see. In Bold, consecutive capitals form a dense line, especially in words with several verticals such as <em>LIMIT</em>.
+
+Oswald is useful when the height of a headline matters as much as its length. A long place name can stay large enough to read across a poster, or a section title can fit above a narrow column. For a paragraph below it, a wider text face gives the eye more variation from letter to letter.`,
   fontFile: "/assets/fonts/oswald/Oswald-Regular.woff2",
   features: [
     standardLigatures(["ffi", "ffl", "fi", "fl", "ff"], { contextual: true }),

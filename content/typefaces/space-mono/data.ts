@@ -22,11 +22,13 @@ const typeface: TypefaceData = {
     url: "https://www.colophon-foundry.org"
   },
   summary: "Space Mono is Colophon Foundry’s monospaced display family, with geometric forms and retro-futuristic details for editorial headings, posters, and identities.",
-  description: `Space Mono was conceived in 2016 by the London and Los Angeles-based studio Colophon Foundry, commissioned by Google Fonts to explore the graphic territory between mid-century mechanical typesetting and late-twentieth-century technological optimism. While many contemporary monospace faces are designed strictly to disappear behind the syntax of programming languages, Space Mono looks backward to the phototypesetting era of the 1960s and 1970s—recalling the cold-war aesthetic of mission control terminals, early computer manuals, and pulp science-fiction cover designs. It approaches the monospaced constraint not as a purely utilitarian obstacle, but as a deliberate stylistic framework.
+  description: `Colophon Foundry designed Space Mono for Google Fonts in 2016. A monospaced family intended for display, it draws on the geometric lettering of 1960s and 1970s advertising and the type used in early computer graphics.
 
-The anatomy of the letterform balances geometric rigidity against idiosyncratic, retro-futuristic details. Set within an unyielding fixed-pitch compartment, its characters eschew the soft, organic compromises of humanist type in favor of blunt, flat-sided contours and mechanical transitions. The apertures are wide and candid, while the terminals on glyphs like <em>c</em>, <em>e</em>, and <em>s</em> end in clean, horizontal sheared strokes. Colophon introduced distinct eccentricities across the character set: an unconventional lowercase <em>g</em> with a prominent open ear, a wide-stanced <em>m</em> and <em>w</em> engineered to avoid clumping, and an angular, utilitarian ampersand. These features catch ambient light across the line, producing a staccato cadence that refuses to blend into an invisible grey wash.
+Every character occupies the same width. Long horizontal strokes fill the space around the narrow <em>i</em> and <em>l</em>, while the capital <em>M</em> is tightly folded into its allotted space. The round bowl and square-ended descender of the <em>g</em> bring both kinds of shape into a single letter.
 
-Available in Regular and Bold, each accompanied by a matching italic, Space Mono offers a distinct contrast of weight and posture. The italic styles introduce angled terminals and cursive entries that evoke early typewriter ball heads and technical plotters. Editorial section headings, identity systems, posters, and other display settings give its references to aerospace and industrial computation a visible graphic role.`,
+Space Mono comes in Regular and Bold, each with a matching italic. The zero has a central dot, and a stylistic set offers alternate forms of <em>a</em>, <em>g</em>, <em>i</em>, and <em>l</em>. Even the oldstyle figures keep the same fixed width as the capitals.
+
+That predictable spacing is useful on a festival poster or a record sleeve. Track numbers, running times, and titles can share a grid, with changes of weight or posture leaving the columns intact. Space Grotesk carries many of the same details into longer, proportionally spaced text.`,
   familyFaces: [
     "Space Grotesk"
   ],

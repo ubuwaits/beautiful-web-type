@@ -20,11 +20,13 @@ const typeface: TypefaceData = {
     url: "http://www.shuluq.com"
   },
   summary: "Messapia is a display family with sharp contrasts and inscriptional details, lending a chiseled texture to posters, cultural identities, and editorial titles.",
-  description: `Messapia draws its name and spirit from the ancient Mediterranean crossroads of southern Apulia—the sun-bleached peninsula historically settled by the Messapic tribes. Designed by Italian graphic and type designer Francesca Bolognini and distributed through the open-source collective Collletttivo, the face was conceived as a display serif that bridges the chiseled austerity of archaic stone epigraphy with the sharp, graphic mannerisms of contemporary editorial design. Its inscriptional references give it a distinct character in short editorial titles.
+  description: `Luca Marsano designed Messapia for Collletttivo as a pair of display faces. Switching from Regular to Bold changes almost everything about the lettering, right down to the construction of the lowercase.
 
-The anatomy of the face is shaped by acute stroke contrast and chiseled, angular transitions. Rather than resting on soft, gradual bracketing, its serifs emerge as sharp, triangular spurs and wedges that jut outward like carved incisions in limestone. The vertical stems carry a dense, statuesque presence, offset by taut hairline crossbars and terminals that taper into clean, razor-like points. Bolognini introduced distinctive eccentricities across the glyph set: deeply pinched joints, idiosyncratic arches that break the expected curve of traditional transitional models, and an energetic tension between open, light-filled counters and compact character widths. Along a display line, Messapia establishes a syncopated, chiseled rhythm that catches the eye through the friction of its sharp corners and geometric cuts.
+Regular draws on a nineteenth-century serif. The round letters are unusually wide, with fine horizontal strokes and sharply pointed serifs. In the lowercase <em>g</em>, a small upper bowl connects to a broad, flat loop. The short tail of the capital <em>Q</em> doubles back below the baseline.
 
-Messapia’s contrast and assertive detailing come into focus in exhibition identities, cultural monographs, packaging, and literary mastheads. Short passages and isolated titles give its pointed spurs and sculptural junctions room to register, allowing the lettering to establish an outspoken, architectural presence.`,
+Bold is a heavy, extended sans serif. The serifs disappear, the difference between thick and thin strokes diminishes, and the <em>g</em> becomes a single-storey form. The two styles share a preference for wide letters, particularly apparent in the capitals.
+
+On a poster, the change in design can mark a division between an event name and a venue, even when both lines are set at the same size. In a masthead, try setting one word in each style. Allow for the extra width of Bold when deciding where to break the line.`,
   fontFile: "/assets/fonts/messapia/Messapia-Regular.woff2",
   features: [
     standardLigatures(["ff", "fi", "fl"], { contextual: true }),

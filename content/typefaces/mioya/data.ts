@@ -19,11 +19,13 @@ const typeface: TypefaceData = {
   projectUrl: "https://dotcolon.net/fonts/mioya/",
   creator: { name: "Sora Sagano", url: "https://dotcolon.net/" },
   summary: "Mioya is Sora Sagano’s display serif, balancing rounded contours with sharp wedge serifs across four named weights and a variable font for editorial headings.",
-  description: `Mioya was designed by Japanese type designer Sora Sagano, founder of the independent foundry dot colon. The project emerged as a progressive consolidation of Sagano’s earlier serif explorations, integrating elements of his earlier single-weight designs—Medio and Seshat—into a unified typographic system. Rather than producing a strict historical facsimile, Sagano drew on early twentieth-century editorial romans to cultivate a subtle vintage warmth, modernizing the forms through contemporary vector geometry and variable font mechanics.
+  description: `Japanese type designer Sora Sagano brought ideas from two of his earlier serifs, Medio and Seshat, together in Mioya. Published through his foundry dot colon, the family extends those single-weight designs into a variable display face.
 
-Anatomically, the typeface is built on the deliberate tension between soft, rounded contours and sharp terminals. The letterforms carry an elevated x-height and generous interior counters, giving lowercase characters an approachable, slightly buoyant presence on the baseline. To counter this softness and maintain structural discipline, Sagano anchored the strokes with crisp, wedge-like serifs that preserve visual focus. Stroke modulation is calibrated dynamically across the family: in the Light cut, contrast remains low and restrained to protect delicate stems, whereas the Black weight accentuates contrast into a punchy, high-modulation display face. Distributed across four core weights—Light, Regular, Bold, and Black—alongside a continuous variable weight font, Mioya is equipped with OpenType features including standard ligatures, proportional figures, and case-sensitive forms.
+The lowercase has broad, rounded bowls and short, pointed serifs. The way the upper bowl of the <em>g</em> meets its ear is especially characteristic. A sharp point projects from the curve, echoing the small wedges at the tops of the stems. The capital <em>Q</em> ends in a much heavier diagonal stroke.
 
-Mioya suits book jackets, packaging, cultural posters, and editorial headings that call for a blend of vintage warmth and crisp terminal definition. The Light and Regular weights also lend themselves to short-to-medium editorial excerpts, callouts, and subheads, while the heavier cuts bring stronger contrast and emphasis to titles.`,
+Mioya’s four named weights are Light, Regular, Bold, and Black. As the weight increases, the curved strokes swell and the white spaces inside the letters shrink. The change is particularly striking in the two small openings of the <em>g</em>.
+
+The heavier weights suit short names on packaging and book covers. Regular leaves more room for detail in a longer editorial heading. For a numbered series of covers, the default tabular figures keep the issue number at a consistent width, with proportional figures available for dates set within a title.`,
   glyphSource: "/assets/fonts/mioya/MioyaVF.woff2",
   fontFile: "/assets/fonts/mioya/glyphs-regular.woff2",
   features: [

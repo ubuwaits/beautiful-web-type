@@ -20,11 +20,13 @@ const typeface: TypefaceData = {
     url: "https://localremote.co"
   },
   summary: "TASA Orbiter is a sans serif developed for the Taiwan Space Agency, with open counters and elliptical curves for interfaces, technical text, and identities.",
-  description: `TASA Orbiter was drawn by the design studio Five Metal Shop for the rebranding of the Taiwan Space Agency (TASA). The family follows the tradition of lettering developed for space agencies, with a more restrained approach than the aerodynamic display types associated with the mid-twentieth-century space race.
+  description: `Local Remote designed TASA Orbiter and TASA Explorer as part of a new identity for the Taiwan Space Agency. The studio drew on Futura and the neo-grotesque tradition for the pair. Orbiter handles the everyday text that accompanies Explorer’s more distinctive display lettering.
 
-Anatomically, the design is governed by the calm geometries of orbital mechanics and the unyielding precision of telemetry instrumentation. Orbiter occupies a poised space between the rational structure of the industrial neo-grotesque and the aerodynamic grace of modern industrial design. Its curves sweep through subtle, elliptical paths—evoking planetary trajectories and parabolic curves rather than the unyielding circularity of the compass—while its terminals are cut with sharp, orthogonal certainty. Apertures remain wide and hospitable, inviting ambient light deep into the counters to ensure that glyphs do not choke into illegible clots when rendered at micro-scales on dense mission interfaces or against the luminous glare of digital monitors. The strokes exhibit a lean, tensile strength, shedding decorative surplus to survive the unforgiving economy of the screen.
+The round letters follow a slight oval, with nearly straight sides on the capital <em>O</em>. The <em>Q</em> is particularly easy to recognize. Its short horizontal tail sits below the bowl like a small underline. The square dot of the lowercase <em>i</em> and the rectangular period repeat the flat cuts at the ends of the strokes.
 
-While conceived to operate alongside its display-oriented counterpart, TASA Explorer, Orbiter serves as the foundational workhorse of the dual system. Across its range of weights—from an airy, draughtsman-like lightness to an assertive, tectonic bold—it casts an even grey along the line, shepherding technical specifications, coordinates, and continuous prose with unblinking composure. Its curved forms soften the otherwise technical character of the design.`,
+The variable font spans Regular to ExtraBold. A stylistic set changes the lowercase <em>i</em> and <em>l</em>, capital <em>I</em>, and zero together. There’s also a separate slashed zero for settings where numbers and letters appear side by side.
+
+Those options make Orbiter a useful choice for a diagram with many short labels or a technical report full of model numbers. In a presentation, the heavier weights can pick out a measurement while Regular carries the units and explanatory text.`,
   fontFile: "/assets/fonts/tasa-orbiter/TASAOrbiter[wght].woff2",
   features: [
     {

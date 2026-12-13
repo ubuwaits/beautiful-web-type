@@ -20,11 +20,13 @@ const typeface: TypefaceData = {
     url: "https://fonts.floriankarsten.com/space-grotesk"
   },
   summary: "Space Grotesk is Florian Karsten’s proportional adaptation of Space Mono, retaining mechanical quirks in a variable sans serif for web headings and identities.",
-  description: `Space Grotesk was born from a curious act of typographic reverse-engineering: the liberation of a monospaced letterform into the fluid realm of proportional measure. Drawn by Czech type designer Florian Karsten in 2018, the face takes as its foundation Space Mono, an eccentric mechanical design drafted by Colophon Foundry for Google. Karsten adapted the fixed-width design to proportional spacing. By stripping away the unyielding pitch while lovingly preserving the structural oddities engineered to survive it, he conjured a grotesque that hums with an uncanny, retro-futuristic wit.
+  description: `In 2018, Czech designer Florian Karsten adapted Colophon Foundry’s Space Mono for proportional spacing. In Space Grotesk, each letter takes up as much room as its shape requires, but much of the original fixed-width design is still visible.
 
-The anatomy of Space Grotesk is governed by this persistent mechanical memory. Though its characters are liberated to claim widths natural to their breath—permitting the m to stretch its limbs and the i to narrow—they proudly carry the vestigial DNA of the terminal and the cathode-ray tube. Curves resist pure circularity, adopting slightly flattened, rectangular contours; terminals shear off with blunt, unapologetic decisiveness; and junctions preserve peculiar, chiseled notches that evoke both ink traps and the brutalist geometry of mid-century hardware. Set in running text, it casts an invigorating, syncopated texture—clean and disciplined enough to sustain readable paragraphs, yet spiked with enough graphic friction to refuse the soothing, interchangeable anonymity of the neo-grotesque canon.
+The difference is clear in <em>mill</em>. The <em>m</em> spreads out, the <em>i</em> loses its long horizontal strokes, and the two narrow <em>l</em>s sit close together. Other details survive almost unchanged. The descenders of the <em>g</em> and <em>y</em> turn sharply to the left and end in long, flat strokes.
 
-Spanning five calibrated weights and expanded into a supple variable continuum, the family achieves a delicate balance between utilitarian clarity and editorial swagger. Furnished with broad Latin and Cyrillic support, tabular figures, and stylistic alternates that let the designer dial its idiosyncratic voice up or down, Space Grotesk is suited to web typography, technology identities, and independent publishing.`,
+The variable family runs from Light to Bold. Separate stylistic sets allow changes to the <em>a</em>, <em>g</em>, and <em>y</em>, so a designer can keep one of those distinctive descenders while replacing the other. The figures include proportional and tabular options.
+
+The irregular details are most apparent in headings and short introductions. For a program of events, Space Grotesk can carry names and descriptions while Space Mono keeps the times and room numbers aligned in a narrow column.`,
   familyFaces: [
     "Space Mono"
   ],

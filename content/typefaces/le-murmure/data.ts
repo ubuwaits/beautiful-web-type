@@ -20,11 +20,13 @@ const typeface: TypefaceData = {
     url: "http://studiotriple.fr"
   },
   summary: "Le Murmure is Jérémy Landes’s condensed display face, with unusual proportions and alternate glyphs for exhibition identities, posters, and editorial titles.",
-  description: `Le Murmure was conceived as an outspoken graphic signature. Commissioned in 2018 for the rebranding of the French design agency Murmure and drafted by Jérémy Landes of Studio Triple, the face was subsequently published by Velvetyne Type Foundry. Le Murmure treats words as graphic forms, using unusual proportions and alternates to give short titles a distinct character.
+  description: `Jérémy Landes drew Le Murmure in 2018 for the French design agency Murmure. The commission called for a distinctive way to set the agency’s name. Its repeated letters make a particularly good specimen of the finished typeface.
 
-Anatomically, the design takes its initial cue from the tightly compressed proportions of twentieth-century magazine titling and condensed poster grotesques, yet it promptly subverts their mechanical regularity. Landes introduces calculated friction into the line through structural mismatches and idiosyncratic details. Stems rise tall and narrow, but the expected cadence is disrupted by unexpected graphic flourishes: doubled strokes in glyphs like M and N, asymmetrical junctions, and calligraphic gestures embedded directly into the rigid sans-serif skeleton. To further resist industrial uniformity, the typeface incorporates an extensive set of alternate glyphs governed by an OpenType randomization feature, ensuring that adjacent or recurring letters shift subtly in posture rather than locking into a predictable pattern.
+Le Murmure takes the narrow proportions of magazine headlines to an extreme. The long sides of the capital <em>O</em> run almost parallel, with very little room left for the curves at the top and bottom. In the lowercase, the lower loop of the <em>g</em> spreads well beyond the width of its upper bowl, breaking the pattern of close vertical strokes.
 
-Le Murmure’s unusual proportions suit exhibition identities, editorial mastheads, book jackets, and posters, where words can be staged as graphic events. Its alternates offer ways to vary the silhouette of a short title. Supported by expanded Latin, Cyrillic, and Greek character sets, the family provides expressive forms for contemporary titling.`,
+The family comes in a single Regular weight, but there are several ways to set the same word. OpenType stylistic sets offer different constructions of <em>M</em>, <em>m</em>, and <em>N</em>, along with alternatives for individual letters such as <em>A</em> and <em>r</em>.
+
+Those choices are especially useful in a wordmark or a recurring masthead, where it’s worth adjusting a title letter by letter. On a poster, the narrow capitals leave room to increase the type size considerably before a long name wraps.`,
   fontFile: "/assets/fonts/le-murmure/Le_Murmure-Regular.woff2",
   features: [
     standardLigatures(["ff", "ffi", "ffl", "fi", "fl"], { contextual: true }),
