@@ -45,7 +45,7 @@ export function SiteFooter() {
           </li>
           <li>
             <a
-              href="https://www.are.na/chad-mazzola/hci-beautiful-web-type"
+              href="https://www.are.na/chad-mazzola/beautiful-web-type"
               rel="noopener noreferrer"
               target="_blank"
             >
