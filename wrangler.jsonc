@@ -3,16 +3,8 @@
   "name": "beautiful-web-type",
   "account_id": "aad45d3ead83fd32ae6c0d50b1ef7d04",
   "compatibility_date": "2026-09-18",
-  "workers_dev": true,
-  "preview_urls": true,
-  "observability": {
-    "enabled": true,
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true,
-      "persist": true
-    }
-  },
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
     {
       "pattern": "www.beautifulwebtype.com",
