@@ -16,7 +16,7 @@ const typeface: TypefaceData = {
     version: "v5.001",
     date: "1 Dec 2021"
   },
-  projectUrl: "http://vollkorn-typeface.com/#download",
+  projectUrl: "https://github.com/FAlthausen/Vollkorn-Typeface",
   gFontsUrl: "https://fonts.google.com/specimen/Vollkorn",
   creator: {
     name: "Friedrich Althausen",
