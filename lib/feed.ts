@@ -74,7 +74,6 @@ export function buildAtomFeedXml(typefaces: readonly Typeface[]): string {
   <updated>${feedUpdated}</updated>
   <author>
     <name>Chad Mazzola</name>
-    <email>ubuwaits@gmail.com</email>
     <uri>${toAbsoluteUrl("/")}</uri>
   </author>
 ${entries}

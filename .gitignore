@@ -1,5 +1,8 @@
 *.swp
 *.DS_Store
+.env*
+.dev.vars*
+.wrangler/
 node_modules
 .next
 .next-playwright

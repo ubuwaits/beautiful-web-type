@@ -9,6 +9,13 @@ import { buildAtomFeedXml } from "@/lib/feed";
 const [font] = loadTypefaces();
 
 describe("Atom feed serialization", () => {
+  it("identifies the author by name and site without publishing an email address", () => {
+    const xml = buildAtomFeedXml([font]);
+    expect(xml).toContain("<name>Chad Mazzola</name>");
+    expect(xml).toContain("<uri>https://www.beautifulwebtype.com/</uri>");
+    expect(xml).not.toContain("<email>");
+  });
+
   it("serves one Atom entry per catalog page, newest publication first", async () => {
     const response = GET();
     expect(response.headers.get("content-type")).toContain("application/atom+xml");
